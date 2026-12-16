@@ -1,15 +1,15 @@
 {
   "name": "OficiosAR — Directorio Verificado de Oficios y Locales",
   "short_name": "OficiosAR",
-  "description": "Encontrá plomeros, electricistas, gasistas matriculados, talleres mecánicos, gimnasios y comercios de cercanía con antecedentes verificados en San Isidro, Vicente López y CABA.",
+  "description": "Directorio local de profesionales, comercios y oportunidades de empleo.",
   "lang": "es-AR",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0A3459",
-  "theme_color": "#0F4C81",
+  "background_color": "#102A72",
+  "theme_color": "#102A72",
   "categories": ["business", "utilities", "shopping"],
   "icons": [
     {

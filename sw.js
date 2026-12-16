@@ -8,10 +8,10 @@
       primero con actualización en segundo plano (SWR).
    ============================================================ */
 
-const APP_SHELL_CACHE = 'oficiosar-shell-v3';
-const DATA_CACHE = 'oficiosar-data-v3';
-const RUNTIME_CACHE = 'oficiosar-runtime-v3';
-const IMAGE_CACHE = 'oficiosar-images-v3';
+const APP_SHELL_CACHE = 'oficiosar-shell-v4';
+const DATA_CACHE = 'oficiosar-data-v4';
+const RUNTIME_CACHE = 'oficiosar-runtime-v4';
+const IMAGE_CACHE = 'oficiosar-images-v4';
 
 const PRECACHE_URLS = [
   './',
@@ -23,32 +23,7 @@ const PRECACHE_URLS = [
   './icons/apple-touch-icon.png'
 ];
 
-// Fotos de las fichas demo y sponsors: se guardan una por una para que
-// el install no falle si alguna imagen todavía no está disponible.
-const IMAGE_URLS = [
-  './img/demo-gasista.jpg',
-  './img/demo-plomero.jpg',
-  './img/demo-electricista.jpg',
-  './img/demo-taller-rossi.jpg',
-  './img/demo-gimnasio.jpg',
-  './img/demo-tecnico-aire.jpg',
-  './img/demo-pintora.jpg',
-  './img/demo-cerrajero.jpg',
-  './img/demo-gomeria.jpg',
-  './img/demo-ferreteria.jpg',
-  './img/demo-veterinaria.jpg',
-  './img/demo-corralon.jpg',
-  './img/demo-fletes.jpg',
-  './img/demo-pelu-canina.jpg',
-  './img/demo-cuidado-mayores.jpg',
-  './img/demo-autoelectrica.jpg',
-  './img/sponsor-ferreteria-tropezon.jpg',
-  './img/sponsor-sanitarios-norte.jpg',
-  './img/sponsor-corralon-belgrano.jpg',
-  './img/sponsor-electricidad-si.jpg',
-  './img/sponsor-bulonera.jpg',
-  './img/sponsor-pintureria.jpg'
-];
+const IMAGE_URLS = [];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
