@@ -36,21 +36,16 @@
               blue: '#2F63F5',
               blueDark: '#102A72',
               blueLight: '#EEF3FF',
-              pink: '#2F63F5',
-              pinkHover: '#1D4ED8',
               teal: '#0D7A5F',
               whatsapp: '#25D366',
               whatsappDark: '#1DA851',
-              gold: '#D97706',
-              goldBg: '#FEF3C7',
             }
           },
           boxShadow: {
             'subtle': '0 2px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02)',
             'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02)',
             'card-hover': '0 20px 30px -10px rgba(15, 76, 129, 0.12), 0 8px 15px -4px rgba(15, 23, 42, 0.04)',
-            'glow': '0 0 25px -5px rgba(229, 0, 75, 0.3)',
-            'gold-glow': '0 0 25px -5px rgba(217, 119, 6, 0.3)',
+            'glow': '0 0 25px -5px rgba(47, 99, 245, 0.3)',
           }
         }
       }
@@ -111,7 +106,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-2.5 shrink-0 group">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-blue to-blue-900 flex items-center justify-center text-white font-display font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform duration-200">O</div>
-        <span class="font-display font-extrabold text-2xl tracking-tight text-slate-900">oficios<span class="text-brand-pink">AR</span></span>
+        <span class="font-display font-extrabold text-2xl tracking-tight text-slate-900">oficios<span class="text-brand-blue">AR</span></span>
       </a>
 
       <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
@@ -119,8 +114,8 @@
         <a href="#empleos" class="hover:text-brand-blue transition-colors py-1">Empleos</a>
         <button type="button" onclick="openAllTradesModal()" class="hover:text-brand-blue transition-colors py-1 text-left">Catálogo de Oficios</button>
         <a href="#comercios-destacados" class="hover:text-brand-blue transition-colors py-1">Comercios & Sponsors</a>
-        <button type="button" onclick="openDonateModal()" class="inline-flex items-center gap-1.5 text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3.5 py-1.5 rounded-full transition text-xs font-extrabold shadow-xs group">
-          <svg class="w-4 h-4 text-rose-500 fill-current heart-pulse" viewBox="0 0 24 24">
+        <button type="button" onclick="openDonateModal()" class="inline-flex items-center gap-1.5 text-brand-blueDark bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3.5 py-1.5 rounded-full transition text-xs font-extrabold shadow-xs group">
+          <svg class="w-4 h-4 text-brand-blue fill-current heart-pulse" viewBox="0 0 24 24">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
           <span>Apoyar Proyecto</span>
@@ -128,8 +123,8 @@
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" onclick="openDonateModal()" class="md:hidden inline-flex items-center gap-1 text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1.5 rounded-full text-xs font-bold">
-          <svg class="w-3.5 h-3.5 text-rose-500 fill-current heart-pulse" viewBox="0 0 24 24">
+        <button type="button" onclick="openDonateModal()" class="md:hidden inline-flex items-center gap-1 text-brand-blueDark bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1.5 rounded-full text-xs font-bold">
+          <svg class="w-3.5 h-3.5 text-brand-blue fill-current heart-pulse" viewBox="0 0 24 24">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
           <span class="sr-only">Apoyar</span>
@@ -141,7 +136,7 @@
           <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           Soporte
         </button>
-        <button type="button" onclick="openProModal()" class="inline-flex items-center justify-center bg-brand-pink hover:bg-brand-pinkHover text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-full shadow-md shadow-brand-pink/20 hover:shadow-lg transition duration-200">
+        <button type="button" onclick="openProModal()" class="inline-flex items-center justify-center bg-brand-blue hover:bg-brand-blueDark text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-2.5 rounded-full shadow-md shadow-brand-blue/20 hover:shadow-lg transition duration-200">
           Sumar un perfil
         </button>
       </div>
@@ -152,11 +147,11 @@
   <section class="relative bg-gradient-to-b from-slate-950 via-brand-blueDark to-brand-blue text-white overflow-hidden py-14 sm:py-20 lg:py-24">
     <div class="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none"></div>
     <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-blue-500/20 blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-brand-pink/25 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-brand-blue/25 blur-3xl pointer-events-none"></div>
 
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
       <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-blue-100 text-xs sm:text-sm font-medium px-4 py-1.5 rounded-full mb-6 shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="w-2 h-2 rounded-full bg-blue-300 animate-pulse"></span>
         San Isidro · Vicente López · Los 48 Barrios de Capital Federal (CABA)
       </div>
 
@@ -177,7 +172,7 @@
         </div>
         <!-- AUTOCOMPLETADO ALFABÉTICO: sugerencias de rubros mientras escribís -->
         <div id="heroSuggestBox" class="hidden absolute left-2 right-2 top-full mt-2 bg-white rounded-2xl shadow-2xl border border-slate-200 max-h-72 overflow-y-auto z-40"></div>
-        <button type="submit" class="bg-brand-pink hover:bg-brand-pinkHover text-white font-bold text-base px-8 py-3.5 sm:py-4 rounded-xl sm:rounded-full transition duration-200 shadow-lg shadow-brand-pink/30 shrink-0 flex items-center justify-center gap-2">
+        <button type="submit" class="bg-brand-blue hover:bg-brand-blueDark text-white font-bold text-base px-8 py-3.5 sm:py-4 rounded-xl sm:rounded-full transition duration-200 shadow-lg shadow-brand-blue/30 shrink-0 flex items-center justify-center gap-2">
           <span>Buscar</span>
         </button>
       </form>
@@ -250,7 +245,7 @@
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-1">Perfiles cargados desde la planilla pública del directorio.</p>
         </div>
-        <button type="button" onclick="resetAllFilters()" class="self-start sm:self-auto text-xs sm:text-sm font-bold text-brand-pink hover:text-brand-pinkHover hover:underline shrink-0">
+        <button type="button" onclick="resetAllFilters()" class="self-start sm:self-auto text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-blueDark hover:underline shrink-0">
           Limpiar filtros
         </button>
       </div>
@@ -317,8 +312,8 @@
       <!-- Checkboxes + Ordenamiento -->
       <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-3">
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-amber-50 hover:bg-amber-100/70 border border-amber-300/80 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-amber-900 transition-all">
-            <input id="filterDestacado" type="checkbox" class="w-4 h-4 accent-amber-600 rounded cursor-pointer" />
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-blue-50 hover:bg-blue-100/70 border border-blue-200 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-brand-blueDark transition-all">
+            <input id="filterDestacado" type="checkbox" class="w-4 h-4 accent-brand-blue rounded cursor-pointer" />
             <span>⭐ Solo Patrocinados / Destacados</span>
           </label>
 
@@ -327,16 +322,16 @@
             <span>🏅 Solo Matriculados / Habilitados</span>
           </label>
 
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-rose-50/80 hover:bg-rose-100/70 border border-rose-200/80 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-brand-pink transition-all">
-            <input id="filterUrgencias" type="checkbox" class="w-4 h-4 accent-brand-pink rounded cursor-pointer" />
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-blue-50/80 hover:bg-blue-100/70 border border-blue-200/80 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-brand-blue transition-all">
+            <input id="filterUrgencias" type="checkbox" class="w-4 h-4 accent-brand-blue rounded cursor-pointer" />
             <span class="flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-brand-pink pulse-dot"></span>
+              <span class="w-2 h-2 rounded-full bg-brand-blue pulse-dot"></span>
               Urgencias 24 hs
             </span>
           </label>
 
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-rose-50 hover:bg-rose-100 border border-rose-300 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-brand-pink transition-all" title="Mostrá solo los profesionales y locales que guardaste">
-            <input id="filterFavorites" type="checkbox" class="w-4 h-4 accent-brand-pink rounded cursor-pointer" />
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-blue-50 hover:bg-blue-100 border border-blue-200 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-brand-blue transition-all" title="Mostrá solo los profesionales y locales que guardaste">
+            <input id="filterFavorites" type="checkbox" class="w-4 h-4 accent-brand-blue rounded cursor-pointer" />
             <span class="flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
               Solo Mis Favoritos (<span id="favCountChip">0</span>)
@@ -358,9 +353,9 @@
     </div>
 
     <!-- PILAR 3 DE MONETIZACIÓN: TARJETA DE APORTE VOLUNTARIO SIN COMISIONES CON CORAZÓN PULSANTE -->
-    <div class="mb-10 bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-amber-500/15 border-2 border-amber-400 rounded-3xl p-5 sm:p-7 shadow-gold-glow flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden">
+    <div class="mb-10 bg-gradient-to-r from-blue-50 via-blue-100/70 to-blue-50 border-2 border-blue-200 rounded-3xl p-5 sm:p-7 shadow-card flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden">
       <div class="flex items-center gap-4 relative z-10">
-        <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-3xl shrink-0 shadow-lg border border-amber-300">
+        <div class="w-14 h-14 rounded-2xl bg-brand-blue text-white flex items-center justify-center text-3xl shrink-0 shadow-lg border border-blue-300">
           <svg class="w-8 h-8 text-white fill-current heart-pulse" viewBox="0 0 24 24">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
@@ -370,8 +365,8 @@
           <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">Si querés apoyar el proyecto, podés hacer un aporte voluntario.</p>
         </div>
       </div>
-      <button type="button" onclick="openDonateModal()" class="shrink-0 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-full shadow-lg transition duration-200 whitespace-nowrap flex items-center gap-2 transform hover:scale-105">
-        <svg class="w-4 h-4 text-rose-950 fill-current heart-pulse" viewBox="0 0 24 24">
+      <button type="button" onclick="openDonateModal()" class="shrink-0 bg-brand-blue hover:bg-brand-blueDark text-white font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-full shadow-lg transition duration-200 whitespace-nowrap flex items-center gap-2 transform hover:scale-105">
+        <svg class="w-4 h-4 text-brand-blueDark fill-current heart-pulse" viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
         <span>Apoyar proyecto con un aporte voluntario</span>
@@ -392,7 +387,7 @@
         class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-900 hover:text-white text-slate-900 border-2 border-slate-900 font-display font-bold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-md hover:shadow-xl transition-all duration-200 group"
       >
         <span>Ver más profesionales y locales</span>
-        <span id="remainingCountBadge" class="text-xs font-extrabold bg-brand-blue text-white group-hover:bg-brand-pink px-2.5 py-0.5 rounded-full transition-colors"></span>
+        <span id="remainingCountBadge" class="text-xs font-extrabold bg-brand-blue text-white group-hover:bg-brand-blueDark px-2.5 py-0.5 rounded-full transition-colors"></span>
       </button>
     </div>
 
@@ -405,7 +400,7 @@
         <button type="button" onclick="resetAllFilters()" class="inline-flex items-center justify-center bg-brand-blue hover:bg-brand-blueDark text-white text-sm font-bold px-7 py-3 rounded-full shadow-md transition">
           Mostrar todos los profesionales
         </button>
-        <button type="button" onclick="openProModal()" class="inline-flex items-center justify-center bg-brand-whatsapp hover:bg-brand-whatsappDark text-white text-sm font-bold px-7 py-3 rounded-full shadow-md transition">
+        <button type="button" onclick="openProModal()" class="inline-flex items-center justify-center bg-brand-blue hover:bg-brand-blueDark text-white text-sm font-bold px-7 py-3 rounded-full shadow-md transition">
           Postular mi rubro o servicio
         </button>
       </div>
@@ -425,10 +420,10 @@
         </div>
         
         <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <button type="button" onclick="openSponsorsModal()" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-400/40 font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition shadow-md flex items-center gap-2">
+          <button type="button" onclick="openSponsorsModal()" class="bg-slate-800 hover:bg-slate-700 text-blue-300 border border-blue-400/40 font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition shadow-md flex items-center gap-2">
             <span>🔍 Ver todos los comercios (Directorio)</span>
           </button>
-          <a href="https://wa.me/5491155976414?text=Hola,%20quisiera%20anunciar%20mi%20comercio%20en%20OficiosAR" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition shadow-lg text-center">
+          <a href="https://wa.me/5491155976414?text=Hola,%20quisiera%20anunciar%20mi%20comercio%20en%20OficiosAR" target="_blank" rel="noopener noreferrer" class="bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition shadow-lg text-center">
             📢 Anunciá tu comercio aquí
           </a>
         </div>
@@ -438,17 +433,17 @@
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-800/80">
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-xs text-slate-400 font-semibold mr-1">Filtrar por zona:</span>
-          <button type="button" onclick="filterSponsorsCarousel('', this)" class="sponsor-zone-btn bg-amber-500 text-slate-950 font-extrabold text-xs px-3.5 py-1.5 rounded-full transition">Todos</button>
+          <button type="button" onclick="filterSponsorsCarousel('', this)" class="sponsor-zone-btn bg-brand-blue text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full transition">Todos</button>
           <button type="button" onclick="filterSponsorsCarousel('San Isidro', this)" class="sponsor-zone-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs px-3.5 py-1.5 rounded-full transition">San Isidro</button>
           <button type="button" onclick="filterSponsorsCarousel('Vicente López', this)" class="sponsor-zone-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs px-3.5 py-1.5 rounded-full transition">Vicente López</button>
           <button type="button" onclick="filterSponsorsCarousel('Capital Federal', this)" class="sponsor-zone-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs px-3.5 py-1.5 rounded-full transition">CABA</button>
         </div>
 
         <div class="flex items-center gap-2 self-end sm:self-auto">
-          <button type="button" onclick="scrollSponsors('left')" aria-label="Anterior comercio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 flex items-center justify-center transition shadow-md">
+          <button type="button" onclick="scrollSponsors('left')" aria-label="Anterior comercio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <button type="button" onclick="scrollSponsors('right')" aria-label="Siguiente comercio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 flex items-center justify-center transition shadow-md">
+          <button type="button" onclick="scrollSponsors('right')" aria-label="Siguiente comercio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
@@ -468,22 +463,22 @@
         <div>
           <div class="flex items-center gap-2.5 mb-4">
             <div class="w-9 h-9 rounded-xl bg-brand-blue flex items-center justify-center text-white font-display font-extrabold text-lg shadow-sm">O</div>
-            <span class="font-display font-extrabold text-xl text-white">oficios<span class="text-brand-pink">AR</span></span>
+            <span class="font-display font-extrabold text-xl text-white">oficios<span class="text-blue-300">AR</span></span>
           </div>
           <p class="text-slate-400 text-xs leading-relaxed">
             Directorio de oficios y comercios de San Isidro, Vicente López y CABA.
           </p>
           <div class="mt-4 flex flex-col gap-2">
-            <button type="button" onclick="openSafePaymentModal()" class="text-xs font-bold text-amber-400 hover:underline flex items-center gap-1 text-left">
+            <button type="button" onclick="openSafePaymentModal()" class="text-xs font-bold text-blue-300 hover:underline flex items-center gap-1 text-left">
               🛡️ Ver Guía de Pago Seguro
             </button>
             <button type="button" onclick="openLegalTermsModal()" class="text-xs font-bold text-blue-400 hover:underline flex items-center gap-1 text-left">
               📜 Términos y Condiciones Completo
             </button>
-            <button type="button" onclick="openSuggestionModal()" class="text-xs font-bold text-amber-300 hover:underline flex items-center gap-1 text-left">
+            <button type="button" onclick="openSuggestionModal()" class="text-xs font-bold text-blue-300 hover:underline flex items-center gap-1 text-left">
               💡 Dejá tu sugerencia aquí
             </button>
-            <button type="button" onclick="openPwaModal()" class="text-xs font-bold text-emerald-400 hover:underline flex items-center gap-1 text-left">
+            <button type="button" onclick="openPwaModal()" class="text-xs font-bold text-blue-300 hover:underline flex items-center gap-1 text-left">
               📱 Instalar App en tu celular
             </button>
           </div>
@@ -510,11 +505,11 @@
         <div>
           <h3 class="font-display font-bold text-white mb-4 text-sm">Soporte & Legal</h3>
           <ul class="space-y-2 text-xs">
-            <li><button type="button" onclick="openSupportModal()" class="hover:text-white transition text-rose-300">Soporte, Reclamos o Denuncias</button></li>
-            <li><button type="button" onclick="openSuggestionModal()" class="hover:text-white transition text-amber-300">💡 Dejá tu sugerencia aquí</button></li>
+            <li><button type="button" onclick="openSupportModal()" class="hover:text-white transition text-blue-300">Soporte, Reclamos o Denuncias</button></li>
+            <li><button type="button" onclick="openSuggestionModal()" class="hover:text-white transition text-blue-300">💡 Dejá tu sugerencia aquí</button></li>
             <li><button type="button" onclick="openLegalTermsModal()" class="hover:text-white transition text-blue-300">Términos, Privacidad y Exención</button></li>
             <li><button type="button" onclick="openSafePaymentModal()" class="hover:text-white transition">Recomendaciones de Seguridad</button></li>
-            <li><button type="button" onclick="openPwaModal()" class="hover:text-white transition text-emerald-300">Instrucciones de App Móvil</button></li>
+            <li><button type="button" onclick="openPwaModal()" class="hover:text-white transition text-blue-300">Instrucciones de App Móvil</button></li>
           </ul>
         </div>
       </div>
@@ -629,7 +624,7 @@
       </button>
 
       <div class="p-6 sm:p-8 pb-4 text-center">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mb-4 shadow-sm">💡</div>
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-3xl mb-4 shadow-sm">💡</div>
         <h3 class="font-display font-extrabold text-xl text-slate-900">Dejá tu sugerencia</h3>
         <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Servicios que faltan, rubros nuevos, funcionalidades o mejoras: tu idea llega directo a la bandeja privada del administrador.</p>
       </div>
@@ -679,9 +674,9 @@
       <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
         ¡Listo! Ya te conectamos por WhatsApp con <strong id="wsWorkerName" class="text-slate-900 font-bold"></strong>.
       </p>
-      <div class="mt-4 bg-amber-50/90 border border-amber-200 rounded-2xl p-4 text-xs text-slate-700 text-left space-y-2">
-        <p class="font-bold text-amber-900 flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-rose-500 fill-current heart-pulse shrink-0" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <div class="mt-4 bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-slate-700 text-left space-y-2">
+        <p class="font-bold text-brand-blueDark flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-brand-blue fill-current heart-pulse shrink-0" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           Recordatorio Comunitario:
         </p>
         <p class="leading-relaxed">
@@ -690,8 +685,8 @@
       </div>
 
       <div class="mt-6 flex flex-col gap-2.5">
-        <button type="button" onclick="closeWsReminderModal(); openDonateModal();" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-extrabold py-3.5 px-4 rounded-full text-sm shadow-md transition flex items-center justify-center gap-2 transform hover:scale-105">
-          <svg class="w-4 h-4 text-rose-950 fill-current heart-pulse" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <button type="button" onclick="closeWsReminderModal(); openDonateModal();" class="w-full bg-brand-blue hover:bg-brand-blueDark text-white font-extrabold py-3.5 px-4 rounded-full text-sm shadow-md transition flex items-center justify-center gap-2 transform hover:scale-105">
+          <svg class="w-4 h-4 text-brand-blueDark fill-current heart-pulse" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           <span>Abrir datos de Aporte Voluntario</span>
         </button>
         <button type="button" onclick="closeWsReminderModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-4 rounded-full text-xs transition">
@@ -708,7 +703,7 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
-      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl mb-4 font-bold">
+      <div class="w-12 h-12 rounded-2xl bg-blue-100 text-brand-blueDark flex items-center justify-center text-2xl mb-4 font-bold">
         🛡️
       </div>
 
@@ -752,11 +747,11 @@
       </div>
 
       <!-- CTA: CUALQUIER RUBRO PUEDE POSTULARSE, ESTE O NO EN EL CATÁLOGO -->
-      <div class="shrink-0 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-emerald-900">
+      <div class="shrink-0 bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-brand-blueDark">
         <p class="font-bold mb-1">¿No encontrás tu rubro en la lista?</p>
         <p class="leading-relaxed">No hay problema: el catálogo solo es una guía. <strong>Cualquier oficio o comercio puede postularse</strong> aunque no esté precargado — escribí tu rubro exacto en el formulario y nuestro equipo lo asigna a la categoría más cercana. Los vecinos te van a encontrar igual, por nombre y por rubro.</p>
         <div class="mt-3 flex flex-col sm:flex-row gap-2">
-          <button type="button" onclick="closeAllTradesModal(); openProModal();" class="inline-flex items-center justify-center bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs px-5 py-2.5 rounded-full transition">
+          <button type="button" onclick="closeAllTradesModal(); openProModal();" class="inline-flex items-center justify-center bg-brand-blue hover:bg-brand-blueDark text-white font-bold text-xs px-5 py-2.5 rounded-full transition">
             Quiero postular mi rubro
           </button>
           <button type="button" onclick="closeAllTradesModal(); document.getElementById('directorio').scrollIntoView({behavior:'smooth'});" class="inline-flex items-center justify-center bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs px-5 py-2.5 rounded-full transition">
@@ -774,8 +769,8 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
-      <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mb-4 font-bold shadow-sm">
-        <svg class="w-8 h-8 text-rose-600 fill-current heart-pulse" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-3xl mb-4 font-bold shadow-sm">
+        <svg class="w-8 h-8 text-brand-blue fill-current heart-pulse" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
       </div>
 
       <h3 class="font-display font-extrabold text-2xl text-slate-900">Aporte Voluntario sin Comisiones</h3>
@@ -783,28 +778,28 @@
         El aporte voluntario se destina al mantenimiento de la plataforma, validación de documentación y servidores web.
       </p>
 
-      <div class="mt-6 bg-gradient-to-b from-amber-50 to-rose-50/40 border border-amber-200/90 rounded-2xl p-4 space-y-4 shadow-sm">
+      <div class="mt-6 bg-gradient-to-b from-blue-50 to-white border border-blue-200 rounded-2xl p-4 space-y-4 shadow-sm">
         <div>
-          <span class="text-[11px] font-bold text-amber-900 uppercase tracking-wider block">Alias Mercado Pago / BNA</span>
-          <div class="flex items-center justify-between gap-2 mt-1 bg-white px-3 py-2 rounded-xl border border-amber-200 shadow-xs">
+          <span class="text-[11px] font-bold text-brand-blueDark uppercase tracking-wider block">Alias Mercado Pago / BNA</span>
+          <div class="flex items-center justify-between gap-2 mt-1 bg-white px-3 py-2 rounded-xl border border-blue-200 shadow-xs">
             <span class="font-mono font-extrabold text-slate-900 text-base">fabi.ari.wolf</span>
-            <button type="button" onclick="copyToClipboard('fabi.ari.wolf', this)" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg transition shrink-0">
+            <button type="button" onclick="copyToClipboard('fabi.ari.wolf', this)" class="bg-brand-blue hover:bg-brand-blueDark text-white font-bold text-xs px-3 py-1.5 rounded-lg transition shrink-0">
               Copiar Alias
             </button>
           </div>
         </div>
 
         <div>
-          <span class="text-[11px] font-bold text-amber-900 uppercase tracking-wider block">CVU Naranja X</span>
-          <div class="flex items-center justify-between gap-2 mt-1 bg-white px-3 py-2 rounded-xl border border-amber-200 shadow-xs">
+          <span class="text-[11px] font-bold text-brand-blueDark uppercase tracking-wider block">CVU Naranja X</span>
+          <div class="flex items-center justify-between gap-2 mt-1 bg-white px-3 py-2 rounded-xl border border-blue-200 shadow-xs">
             <span class="font-mono font-bold text-slate-800 text-xs truncate">4530000800015626933487</span>
-            <button type="button" onclick="copyToClipboard('4530000800015626933487', this)" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg transition shrink-0">
+            <button type="button" onclick="copyToClipboard('4530000800015626933487', this)" class="bg-brand-blue hover:bg-brand-blueDark text-white font-bold text-xs px-3 py-1.5 rounded-lg transition shrink-0">
               Copiar CVU
             </button>
           </div>
         </div>
 
-        <div class="pt-2 border-t border-amber-200/60 text-xs text-amber-950 flex items-center justify-between">
+        <div class="pt-2 border-t border-blue-200 text-xs text-brand-blueDark flex items-center justify-between">
           <span>Titular de la cuenta:</span>
           <strong class="font-extrabold">Fabian Ariel Wolf</strong>
         </div>
@@ -821,7 +816,7 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
-      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center text-2xl mb-4 font-bold">
+      <div class="w-12 h-12 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-2xl mb-4 font-bold">
         📢
       </div>
 
@@ -835,7 +830,7 @@
           href="https://wa.me/5491155976414?text=Hola,%20quisiera%20realizar%20un%20reclamo%20o%20denuncia%20sobre%20un%20perfil"
           target="_blank"
           rel="noopener noreferrer"
-          class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3.5 px-4 rounded-2xl text-sm transition flex items-center justify-center gap-2 shadow-md"
+          class="w-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold py-3.5 px-4 rounded-2xl text-sm transition flex items-center justify-center gap-2 shadow-md"
         >
           <span>Reportar o Denunciar Perfil por WhatsApp</span>
         </a>
@@ -859,7 +854,7 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
-      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl mb-4 font-bold">
+      <div class="w-12 h-12 rounded-2xl bg-blue-100 text-brand-blueDark flex items-center justify-center text-2xl mb-4 font-bold">
         🛡️
       </div>
 
@@ -945,7 +940,7 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
-      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl mb-4 font-bold">
+      <div class="w-12 h-12 rounded-2xl bg-blue-100 text-brand-blueDark flex items-center justify-center text-2xl mb-4 font-bold">
         📱
       </div>
 
@@ -959,13 +954,13 @@
           id="pwaInstallBtnNative"
           type="button"
           onclick="triggerNativeInstall()"
-          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-4 rounded-2xl text-sm shadow-md transition flex items-center justify-center gap-2"
+          class="w-full bg-brand-blue hover:bg-brand-blueDark text-white font-extrabold py-3.5 px-4 rounded-2xl text-sm shadow-md transition flex items-center justify-center gap-2"
         >
           <span>📲 Instalar App con 1 Clic</span>
         </button>
       </div>
 
-      <div class="mt-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs text-emerald-900 flex items-start gap-2.5">
+      <div class="mt-3 bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs text-brand-blueDark flex items-start gap-2.5">
         <span class="text-base leading-none mt-0.5">⚡</span>
         <span class="leading-relaxed">
           <strong>Mejora nueva:</strong> la app se instala en 1 toque (botón de arriba, cuando aparece) y guarda el directorio en tu celular, así que <strong>abre incluso sin internet</strong> mostrando la última información cargada.
@@ -1534,16 +1529,16 @@
         btn.setAttribute('aria-label', nowFav ? 'Quitar de favoritos' : 'Guardar en favoritos');
         btn.setAttribute('title', nowFav ? 'Quitar de favoritos' : 'Guardar en favoritos');
         if (nowFav) {
-          btn.classList.add('text-brand-pink', 'bg-rose-50', 'hover:bg-rose-100');
-          btn.classList.remove('text-slate-300', 'hover:text-brand-pink');
+          btn.classList.add('text-brand-blue', 'bg-blue-50', 'hover:bg-blue-100');
+          btn.classList.remove('text-slate-300', 'hover:text-brand-blue');
           if (svg) {
             svg.setAttribute('fill', 'currentColor');
             svg.classList.add('fav-pop');
             setTimeout(() => svg.classList.remove('fav-pop'), 400);
           }
         } else {
-          btn.classList.remove('text-brand-pink', 'bg-rose-50', 'hover:bg-rose-100');
-          btn.classList.add('text-slate-300', 'hover:text-brand-pink');
+          btn.classList.remove('text-brand-blue', 'bg-blue-50', 'hover:bg-blue-100');
+          btn.classList.add('text-slate-300', 'hover:text-brand-blue');
           if (svg) svg.setAttribute('fill', 'none');
         }
       });
@@ -2160,16 +2155,16 @@
       carousel.innerHTML = filtered.map(s => {
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address + ', ' + s.neighborhood + ', ' + s.zone)}`;
         return `
-          <div class="w-[290px] sm:w-[340px] shrink-0 snap-start bg-slate-800/90 border border-slate-700/80 rounded-3xl p-6 flex flex-col justify-between hover:border-amber-400/60 transition shadow-lg group">
+          <div class="w-[290px] sm:w-[340px] shrink-0 snap-start bg-slate-800/90 border border-slate-700/80 rounded-3xl p-6 flex flex-col justify-between hover:border-blue-400/60 transition shadow-lg group">
             <div>
               ${s.img ? `<div class="h-36 rounded-2xl overflow-hidden mb-4 bg-slate-700"><img src="${escapeHtml(s.img)}" alt="Foto de ${escapeHtml(s.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.parentElement.remove()" /></div>` : ''}
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-md truncate max-w-[65%]">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-300 bg-blue-400/10 px-2.5 py-1 rounded-md truncate max-w-[65%]">
                   ${escapeHtml(s.badge || s.category)}
                 </span>
                 <span class="text-xs text-slate-400 font-semibold truncate shrink-0">📍 ${escapeHtml(s.zone)}</span>
               </div>
-              <h3 class="font-display font-extrabold text-xl text-white group-hover:text-amber-400 transition-colors">${escapeHtml(s.name)}</h3>
+              <h3 class="font-display font-extrabold text-xl text-white group-hover:text-blue-300 transition-colors">${escapeHtml(s.name)}</h3>
               <p class="text-xs text-slate-300 mt-1 font-medium flex items-center justify-between gap-2">
                 <span>📍 ${escapeHtml(s.address)} (${escapeHtml(s.neighborhood)})</span>
               </p>
@@ -2177,14 +2172,14 @@
 
               <!-- Botón Google Maps -->
               <div class="mt-3">
-                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-300 hover:text-white bg-slate-700/80 hover:bg-slate-700 px-3 py-1.5 rounded-xl border border-slate-600 transition">
+                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-300 hover:text-white bg-slate-700/80 hover:bg-slate-700 px-3 py-1.5 rounded-xl border border-slate-600 transition">
                   📍 Ver en Google Maps
                 </a>
               </div>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-700/60 flex items-center justify-between gap-2">
               <span class="text-xs text-slate-400 truncate">${escapeHtml(s.neighborhood)}</span>
-              <a href="https://wa.me/${s.phone}?text=${encodeURIComponent('Hola, quisiera consultar stock desde OficiosAR')}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-amber-400 hover:text-amber-300 hover:underline shrink-0 flex items-center gap-1">
+              <a href="https://wa.me/${s.phone}?text=${encodeURIComponent('Hola, quisiera consultar stock desde OficiosAR')}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:underline shrink-0 flex items-center gap-1">
                 Consultar stock →
               </a>
             </div>
@@ -2207,12 +2202,12 @@
     function filterSponsorsCarousel(zone, btnElement) {
       currentSponsorCarouselZone = zone;
       document.querySelectorAll('.sponsor-zone-btn').forEach(b => {
-        b.classList.remove('bg-amber-500', 'text-slate-950', 'font-extrabold');
+        b.classList.remove('bg-brand-blue', 'text-white', 'font-extrabold');
         b.classList.add('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
       });
       if (btnElement) {
         btnElement.classList.remove('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
-        btnElement.classList.add('bg-amber-500', 'text-slate-950', 'font-extrabold');
+        btnElement.classList.add('bg-brand-blue', 'text-white', 'font-extrabold');
       }
       renderSponsorsCarousel();
     }
@@ -2263,11 +2258,11 @@
       grid.innerHTML = filtered.map(s => {
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address + ', ' + s.neighborhood + ', ' + s.zone)}`;
         return `
-          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/90 flex flex-col justify-between hover:border-amber-400 transition shadow-sm">
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/90 flex flex-col justify-between hover:border-blue-300 transition shadow-sm">
             <div>
               ${s.img ? `<div class="h-40 rounded-2xl overflow-hidden mb-4 bg-slate-100"><img src="${escapeHtml(s.img)}" alt="Foto de ${escapeHtml(s.name)}" loading="lazy" class="w-full h-full object-cover" onerror="this.parentElement.remove()" /></div>` : ''}
               <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md truncate max-w-[65%]">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-blueDark bg-blue-100 px-2.5 py-0.5 rounded-md truncate max-w-[65%]">
                   ${escapeHtml(s.badge || s.category)}
                 </span>
                 <span class="text-xs text-slate-500 font-semibold truncate shrink-0">📍 ${escapeHtml(s.zone)}</span>
@@ -2282,7 +2277,7 @@
             </div>
             <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
               <span class="text-[11px] font-bold text-slate-500">${escapeHtml(s.neighborhood)}</span>
-              <a href="https://wa.me/${s.phone}?text=${encodeURIComponent('Hola, quisiera consultar stock desde OficiosAR')}" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3.5 py-1.5 rounded-xl transition inline-flex items-center gap-1">
+              <a href="https://wa.me/${s.phone}?text=${encodeURIComponent('Hola, quisiera consultar stock desde OficiosAR')}" target="_blank" rel="noopener noreferrer" class="bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs px-3.5 py-1.5 rounded-xl transition inline-flex items-center gap-1">
                 <span>Consultar</span> →
               </a>
             </div>
@@ -2329,7 +2324,7 @@
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-blue bg-brand-blueLight px-2.5 py-1 rounded-full">${escapeHtml(pro.oficio)}</span>
-                  <button type="button" data-fav-id="${escapeHtml(pro.id)}" onclick="toggleFavorite('${escapeHtml(pro.id)}', this)" aria-label="${isFavorite(pro.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'}" class="p-1.5 rounded-full ${isFavorite(pro.id) ? 'text-brand-pink bg-blue-50' : 'text-slate-300 hover:text-brand-pink'}">
+                  <button type="button" data-fav-id="${escapeHtml(pro.id)}" onclick="toggleFavorite('${escapeHtml(pro.id)}', this)" aria-label="${isFavorite(pro.id) ? 'Quitar de favoritos' : 'Guardar en favoritos'}" class="p-1.5 rounded-full ${isFavorite(pro.id) ? 'text-brand-blue bg-blue-50' : 'text-slate-300 hover:text-brand-blue'}">
                     <svg class="w-4 h-4" fill="${isFavorite(pro.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
                   </button>
                 </div>
@@ -2587,12 +2582,12 @@
       const originalText = btnElement.textContent;
       navigator.clipboard.writeText(text).then(() => {
         btnElement.textContent = '¡Copiado! ✓';
-        btnElement.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+        btnElement.classList.remove('bg-brand-blue', 'hover:bg-brand-blueDark');
         btnElement.classList.add('bg-emerald-600', 'text-white');
         setTimeout(() => {
           btnElement.textContent = originalText;
           btnElement.classList.remove('bg-emerald-600', 'text-white');
-          btnElement.classList.add('bg-amber-500', 'hover:bg-amber-600');
+          btnElement.classList.add('bg-brand-blue', 'hover:bg-brand-blueDark');
         }, 2000);
       }).catch(() => {
         const input = document.createElement('input');
