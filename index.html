@@ -52,6 +52,160 @@
     };
   </script>
   <style>
+    body {
+      background: linear-gradient(180deg, #102A72 0%, #0B1E4B 42%, #081633 100%);
+      color: #E6F3FF;
+    }
+
+    header {
+      background: linear-gradient(90deg, rgba(16, 42, 114, .98), rgba(11, 30, 75, .98)) !important;
+      border-color: rgba(147, 197, 253, .25) !important;
+    }
+
+    header nav,
+    header nav a,
+    header nav button,
+    header > div > div > button:not([onclick="openProModal()"]) {
+      color: #DBEEFF !important;
+    }
+
+    header a > span {
+      color: #FFFFFF;
+    }
+
+    #oficios-populares,
+    #empleos,
+    #directorio {
+      background: transparent;
+      color: #E6F3FF;
+    }
+
+    #oficios-populares {
+      border-color: rgba(147, 197, 253, .22);
+    }
+
+    #oficios-populares h2,
+    #empleos h2,
+    #directorio h2,
+    #directorio label {
+      color: #FFFFFF;
+    }
+
+    #oficios-populares > div > div > button {
+      color: #BFDBFE;
+    }
+
+    #oficios-populares p,
+    #empleos > div > div > div > p,
+    #directorio #resultsAnchor p,
+    #directorio .text-slate-400,
+    #directorio .text-slate-500,
+    #directorio .text-slate-600,
+    #directorio .text-slate-700 {
+      color: #C7E4FF;
+    }
+
+    #empleos > div > div > div:last-child {
+      background: rgba(16, 42, 114, .8);
+      border-color: rgba(147, 197, 253, .35);
+      color: #DBEEFF;
+    }
+
+    #empleos > div > div > div:last-child p:first-child {
+      color: #FFFFFF;
+    }
+
+    #empleos > div > div > div:last-child a {
+      color: #BFDBFE;
+    }
+
+    #empleos #jobsCount,
+    #directorio #resultsCount,
+    #directorio #emptyState h3,
+    #directorio #emptyState p {
+      color: #DBEEFF;
+    }
+
+    #directorio > div:first-child {
+      background: rgba(16, 42, 114, .72);
+      border-color: rgba(147, 197, 253, .3);
+    }
+
+    #directorio #emptyState {
+      background: rgba(16, 42, 114, .88);
+      border-color: rgba(147, 197, 253, .35);
+    }
+
+    #directorio > div:nth-child(2) {
+      background: linear-gradient(135deg, #18377D, #0C1F4C);
+      border-color: rgba(147, 197, 253, .35);
+    }
+
+    #directorio > div:nth-child(2) h3,
+    #directorio > div:nth-child(2) p {
+      color: #E6F3FF;
+    }
+
+    #directorio #loadMoreBtn {
+      background: #2F63F5;
+      border-color: #93C5FD;
+      color: #FFFFFF;
+    }
+
+    #directorio input:not([type="checkbox"]),
+    #directorio select,
+    #empleos input,
+    #empleos select {
+      background-color: #F8FBFF;
+      color: #102A72;
+      border-color: #93C5FD;
+    }
+
+    #directorio #categoryStrip .cat-pill {
+      background-color: rgba(255, 255, 255, .1);
+      border-color: rgba(147, 197, 253, .45);
+      color: #DBEEFF;
+    }
+
+    #directorio #categoryStrip .cat-pill.bg-slate-900 {
+      background-color: #2F63F5;
+      border-color: #2F63F5;
+      color: #FFFFFF;
+    }
+
+    #directorio #prosGrid article {
+      background: linear-gradient(145deg, rgba(24, 55, 125, .98), rgba(12, 31, 76, .98));
+      border-color: rgba(147, 197, 253, .3);
+      color: #E6F3FF;
+    }
+
+    #directorio #prosGrid article h3,
+    #directorio #prosGrid article .text-slate-700,
+    #directorio #prosGrid article .text-slate-600,
+    #directorio #prosGrid article .text-slate-500 {
+      color: #DBEEFF;
+    }
+
+    #directorio #prosGrid article > div:last-child {
+      border-color: rgba(147, 197, 253, .25);
+    }
+
+    #empleos #jobsGrid article {
+      background: linear-gradient(145deg, #18377D, #0C1F4C);
+      border-color: rgba(147, 197, 253, .35);
+    }
+
+    #empleos #jobsGrid article h3,
+    #empleos #jobsGrid article p:not(.text-brand-blue) {
+      color: #E6F3FF;
+    }
+
+    #empleos #jobsGrid > p {
+      background: rgba(16, 42, 114, .75);
+      border-color: rgba(147, 197, 253, .3);
+      color: #DBEEFF;
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes softPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(0.92); } }
