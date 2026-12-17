@@ -73,6 +73,28 @@
       color: #FFFFFF;
     }
 
+    header #installAppNavBtn {
+      background: #2F63F5 !important;
+      border-color: #93C5FD !important;
+      color: #FFFFFF !important;
+      font-size: .8rem;
+    }
+
+    header #installAppNavBtn svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    header nav button[onclick="openDonateModal()"] {
+      background: #2F63F5 !important;
+      border-color: #93C5FD !important;
+      color: #FFFFFF !important;
+    }
+
+    header nav button[onclick="openDonateModal()"] svg {
+      color: #FFFFFF !important;
+    }
+
     #oficios-populares,
     #empleos,
     #directorio {
@@ -116,7 +138,16 @@
     }
 
     #empleos > div > div > div:last-child a {
-      color: #BFDBFE;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: .5rem;
+      border-radius: 9999px;
+      padding: .75rem 1rem;
+      background: #2F63F5;
+      color: #FFFFFF;
+      font-size: .9rem;
+      text-decoration: none;
     }
 
     #empleos #jobsCount,
@@ -284,7 +315,8 @@
           <span class="sr-only">Apoyar</span>
         </button>
         <button type="button" id="installAppNavBtn" onclick="openPwaModal()" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold text-brand-blue bg-blue-50 hover:bg-blue-100 px-3 py-2 rounded-xl border border-blue-200/80 transition">
-          📱 Instalar App
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path stroke-linecap="round" d="M10 18h4"/></svg>
+          Instalar app
         </button>
         <button type="button" onclick="openSupportModal()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl hover:bg-slate-100 transition">
           <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -332,8 +364,22 @@
       </form>
 
       <a href="#empleos" class="inline-flex mt-8 items-center justify-center rounded-full border border-blue-300/50 bg-blue-500/20 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-500/35 transition">
-        Ver sección de empleos
+        Ver anuncios de empleo
       </a>
+      <p class="mt-8 font-display text-lg sm:text-2xl font-extrabold tracking-tight text-blue-100">… muy pronto llegaremos a otras localidades.</p>
+    </div>
+  </section>
+
+  <section id="ofrecer-servicios" class="border-b border-blue-300/20 bg-blue-950/60 py-10 sm:py-12">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-4 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
+      <div>
+        <p class="text-sm font-extrabold uppercase tracking-wider text-blue-200">¿Ofrecés un servicio o tenés un negocio?</p>
+        <h2 class="mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl">Sumate al directorio de OficiosAR</h2>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-blue-100">Presentá tu oficio o comercio para que las personas de tu zona puedan encontrarte.</p>
+      </div>
+      <button type="button" onclick="openProModal()" class="shrink-0 rounded-full bg-brand-blue px-7 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-blue-500">
+        Publicar mi perfil o servicio
+      </button>
     </div>
   </section>
 
@@ -358,12 +404,12 @@
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div>
           <span class="inline-flex items-center gap-2 rounded-full bg-blue-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-blue">OficiosAR Empleos</span>
-          <h2 class="mt-3 font-display text-2xl sm:text-4xl font-extrabold text-slate-900">Oportunidades de trabajo cerca tuyo</h2>
-          <p class="mt-2 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-600">Consultá vacantes de la zona. La sección no verifica automáticamente la identidad del empleador ni la legitimidad de una oferta.</p>
+          <h2 class="mt-3 font-display text-2xl sm:text-4xl font-extrabold text-slate-900">Anuncios de empleo clasificados</h2>
+          <p class="mt-2 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-600">Buscá oportunidades de trabajo en tu zona. Los avisos y empleadores no se verifican automáticamente.</p>
         </div>
         <div class="rounded-2xl border border-blue-200 bg-white p-4 text-sm text-slate-700 md:max-w-sm">
-          <p class="font-bold text-slate-900">¿Querés publicar una vacante?</p>
-          <p id="jobPostingStatus" class="mt-1 text-xs leading-relaxed text-slate-600">El formulario de publicación todavía no está conectado.</p>
+          <p class="font-display text-lg font-extrabold text-slate-900">¿Ofrecés trabajo?</p>
+          <p id="jobPostingStatus" class="mt-2 text-sm leading-relaxed text-slate-600">Publicá una vacante para que personas de tu zona puedan encontrarla.</p>
         </div>
       </div>
 
@@ -568,9 +614,9 @@
       <!-- Encabezado con título, botón de anunciar y filtros de zona -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
-          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-400/10 px-3 py-1 rounded-full mb-2">Comercios</span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">Comercios del barrio</h2>
-          <p class="text-slate-400 text-sm mt-1">Los comercios aparecerán aquí cuando haya información disponible para publicar.</p>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-blue-300 bg-blue-400/10 px-3 py-1 rounded-full mb-2">Publicidad para comercios</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">Anunciá tu comercio en OficiosAR</h2>
+          <p class="text-slate-300 text-sm mt-1">Consultá por espacios publicitarios y cómo destacar tu negocio en la zona.</p>
         </div>
         
         <div class="flex flex-wrap items-center gap-3 shrink-0">
@@ -578,7 +624,7 @@
             <span>🔍 Ver todos los comercios (Directorio)</span>
           </button>
           <a href="https://wa.me/5491155976414?text=Hola,%20quisiera%20anunciar%20mi%20comercio%20en%20OficiosAR" target="_blank" rel="noopener noreferrer" class="bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition shadow-lg text-center">
-            📢 Anunciá tu comercio aquí
+            📢 Consultar espacios publicitarios
           </a>
         </div>
       </div>
@@ -1936,7 +1982,7 @@
         try {
           const formUrl = new URL(JOBS_FORM_URL);
           if (formUrl.protocol === 'https:') {
-            status.innerHTML = `Completá el <a href="${escapeHtml(formUrl.href)}" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-blue underline">formulario de publicación</a>. Los avisos aceptados por los filtros aparecerán aquí.`;
+            status.innerHTML = `Publicá tu vacante para que personas de tu zona puedan encontrarla.<br><a href="${escapeHtml(formUrl.href)}" target="_blank" rel="noopener noreferrer" class="font-bold">Publicar una vacante</a>`;
           }
         } catch (err) {
           console.warn('La URL del formulario de empleos no es válida:', err);
