@@ -1462,9 +1462,9 @@
     // Solo se muestran comercios con datos proporcionados para publicación.
     const SPONSORS_DATA = [];
     // Conectar el CSV público de Google Sheets y el formulario cuando estén creados.
-    // El CSV necesita: estado, titulo, empresa, rubro, zona, descripcion,
-    // fecha_vencimiento; modalidad y contacto_publico son opcionales.
-    // Solo se publican filas con estado "aprobado", campos completos y fecha vigente.
+    // Los encabezados pueden coincidir con los nombres técnicos o con las preguntas del formulario.
+    // Si la hoja incluye "estado", solo se publican filas aprobadas; sin esa columna se aplican
+    // los filtros de campos completos y fecha vigente.
     const JOBS_CSV_URL = '';
     const JOBS_FORM_URL = '';
     let JOB_LISTINGS = [];
@@ -1675,32 +1675,50 @@
       if (rows.length < 2) return [];
 
       const header = rows[0].map(normalizeText);
-      const column = name => header.indexOf(name);
-      const requiredColumns = ['estado', 'titulo', 'empresa', 'rubro', 'zona', 'descripcion', 'fecha_vencimiento'];
+      const columns = {
+        status: ['estado'],
+        title: ['titulo', 'titulo de la vacante'],
+        company: ['empresa', 'empresa o persona que contrata'],
+        category: ['rubro', 'rubro u oficio'],
+        zone: ['zona', 'zona de trabajo'],
+        description: ['descripcion', 'descripcion de tareas y requisitos'],
+        expiry: ['fecha_vencimiento', 'fecha de vencimiento'],
+        modality: ['modalidad'],
+        contact: ['contacto_publico', 'contacto publico']
+      };
+      const column = name => header.findIndex(value => columns[name].includes(value));
+      const requiredColumns = ['title', 'company', 'category', 'zone', 'description', 'expiry'];
       if (requiredColumns.some(name => column(name) < 0)) return [];
 
-      const cell = (row, name) => String(row[column(name)] || '').trim();
+      const cell = (row, name) => {
+        const index = column(name);
+        return index < 0 ? '' : String(row[index] || '').trim();
+      };
       const currentDate = new Date();
       const today = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}-${String(currentDate.getDate()).padStart(2, '0')}`;
       const seen = new Set();
 
       return rows.slice(1).flatMap((row, index) => {
-        const expiry = cell(row, 'fecha_vencimiento');
-        const expiryParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(expiry);
+        const rawExpiry = cell(row, 'expiry');
+        const expiryParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(rawExpiry) ||
+          /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(rawExpiry)?.slice(1).reverse();
+        const expiry = expiryParts
+          ? `${expiryParts[0]}-${expiryParts[1].padStart(2, '0')}-${expiryParts[2].padStart(2, '0')}`
+          : '';
         const expiryDate = expiryParts
-          ? new Date(Date.UTC(Number(expiryParts[1]), Number(expiryParts[2]) - 1, Number(expiryParts[3])))
+          ? new Date(Date.UTC(Number(expiryParts[0]), Number(expiryParts[1]) - 1, Number(expiryParts[2])))
           : null;
-        if (normalizeText(cell(row, 'estado')) !== 'aprobado' ||
+        if ((column('status') >= 0 && normalizeText(cell(row, 'status')) !== 'aprobado') ||
             !expiryDate ||
             Number.isNaN(expiryDate.getTime()) ||
             expiryDate.toISOString().slice(0, 10) !== expiry ||
             expiry < today) return [];
 
-        const title = cell(row, 'titulo');
-        const company = cell(row, 'empresa');
-        const category = cell(row, 'rubro');
-        const zone = cell(row, 'zona');
-        const description = cell(row, 'descripcion');
+        const title = cell(row, 'title');
+        const company = cell(row, 'company');
+        const category = cell(row, 'category');
+        const zone = cell(row, 'zone');
+        const description = cell(row, 'description');
         if (!title || !company || !category || !zone || !description) return [];
         const duplicateKey = normalizeText(`${title}|${company}|${zone}`);
         if (seen.has(duplicateKey)) return [];
@@ -1713,9 +1731,9 @@
           category,
           zone,
           description,
-          modality: column('modalidad') >= 0 ? cell(row, 'modalidad') : '',
+          modality: cell(row, 'modality'),
           expiry,
-          contact: column('contacto_publico') >= 0 ? cell(row, 'contacto_publico') : ''
+          contact: cell(row, 'contact')
         }];
       });
     }
@@ -1786,8 +1804,15 @@
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const rows = parseCSV(await response.text());
         const headers = rows[0] ? rows[0].map(normalizeText) : [];
-        const requiredColumns = ['estado', 'titulo', 'empresa', 'rubro', 'zona', 'descripcion', 'fecha_vencimiento'];
-        if (requiredColumns.some(name => !headers.includes(name))) {
+        const headerAliases = {
+          title: ['titulo', 'titulo de la vacante'],
+          company: ['empresa', 'empresa o persona que contrata'],
+          category: ['rubro', 'rubro u oficio'],
+          zone: ['zona', 'zona de trabajo'],
+          description: ['descripcion', 'descripcion de tareas y requisitos'],
+          expiry: ['fecha_vencimiento', 'fecha de vencimiento']
+        };
+        if (Object.values(headerAliases).some(aliases => !aliases.some(alias => headers.includes(alias)))) {
           throw new Error('El CSV no contiene todas las columnas requeridas.');
         }
         JOB_LISTINGS = mapCSVRowsToJobListings(rows);
