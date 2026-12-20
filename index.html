@@ -1263,7 +1263,7 @@
   <script>
     // URL CSV ACTUALIZADA BASE DE DATOS V2
     const GOOGLE_SHEET_CSV_URL =
-      'https://docs.google.com/spreadsheets/d/e/2PACX-1vR-qlLzc1vIKKRIZRuuxGeLvQuUgr7oJ8h9DGpS6zGIAcEIuD_LKMD3Tvd5BQBlULJBIFhqc-IIk8Jq/pub?gid=1344697194&single=true&output=csv';
+      'https://docs.google.com/spreadsheets/d/e/2PACX-1vQelGvn0UJ6p84Gqb11yERbbUVksIbxFfiD5qXsf0Ff6gjYtKZ7qecHypvIAmppU22xj8yNykCqr-RH/pub?gid=0&single=true&output=csv';
 
     const PAGE_SIZE = 9;
 
@@ -2098,6 +2098,18 @@
       const colVerificado = findColPorNombre('verificado', 22);
       const colDestacado = findColPorNombre('destacado', 23);
 
+      const colTipoPerfil = findColPorNombre('tipo_perfil', -1);
+      const colNombreTitular = findColPorNombre('nombre_titular', -1);
+      const colNombreComercial = findColPorNombre('nombre_comercial', -1);
+      const colCategory = findColPorNombre('categoria', -1);
+      const colOficio = findColPorNombre('rubro', -1);
+      const colZona = findColPorNombre('zona', -1);
+      const colBarrios = findColPorNombre('barrios', -1);
+      const colDireccion = findColPorNombre('direccion', -1);
+      const colWhatsapp = findColPorNombre('whatsapp', -1);
+      const colUrgencias = findColPorNombre('urgencias', -1);
+      const colDescripcion = findColPorNombre('descripcion', -1);
+
       const isHeader = rows[0] && (
         normalizeText(header[0]).includes('marca') ||
         normalizeText(header[3]).includes('nombre') ||
@@ -2108,7 +2120,8 @@
 
       for (let i = startIdx; i < rows.length; i++) {
         const r = rows[i];
-        const getCell = idx => (idx < r.length ? String(r[idx] || '').trim() : '');
+        const getCell = idx => (idx >= 0 && idx < r.length ? String(r[idx] || '').trim() : '');
+        const getCellByName = (colIdx, fallback) => (colIdx >= 0 ? getCell(colIdx) : fallback);
 
         // Columna "estado" (APROBADO / PENDIENTE), ubicada por nombre
         const estado = getCell(colEstado);
@@ -2116,14 +2129,14 @@
           continue; // Solo procesar filas APROBADAS
         }
 
-        // Índice 2 (Col C): Tipo de perfil
-        const tipoPerfil = getCell(2);
+        // Tipo de perfil (por nombre, vacío si no existe)
+        const tipoPerfil = getCellByName(colTipoPerfil, '');
 
-        // Índice 3 (Col D): Nombre y Apellido del titular
-        const nombreTitular = getCell(3);
+        // Nombre y Apellido del titular (por nombre, vacío si no existe)
+        const nombreTitular = getCellByName(colNombreTitular, '');
 
-        // Índice 4 (Col E): Nombre Comercial o de Fantasía
-        const nombreComercial = getCell(4);
+        // Nombre Comercial o de Fantasía (por nombre, vacío si no existe)
+        const nombreComercial = getCellByName(colNombreComercial, '');
 
         if (!nombreTitular && !nombreComercial) continue;
 
@@ -2138,33 +2151,33 @@
           ownerName = '';
         }
 
-        // Índice 6 (Col G): Categoría principal
-        const category = getCell(6) || 'Hogar y Mantenimiento';
+        // Categoría principal (por nombre, vacío si no existe)
+        const category = getCellByName(colCategory, 'Hogar y Mantenimiento');
 
-        // Índice 7 (Col H): Oficio, Rubro o Especialidad
-        const oficio = getCell(7) || 'Servicio General';
+        // Oficio, Rubro o Especialidad (por nombre, vacío si no existe)
+        const oficio = getCellByName(colOficio, 'Servicio General');
 
-        // Índice 8 (Col I): Zona principal
-        const zone = getCell(8) || 'Zona Norte';
+        // Zona principal (por nombre, vacío si no existe)
+        const zone = getCellByName(colZona, 'Zona Norte');
 
-        // Índice 9 (Col J): Barrios / Localidades
-        const rawBarrios = getCell(9);
+        // Barrios / Localidades (por nombre, vacío si no existe)
+        const rawBarrios = getCellByName(colBarrios, '');
         const neighborhoods = parseNeighborhoods(rawBarrios);
 
-        // Índice 10 (Col K): Dirección física del local
-        const address = getCell(10);
+        // Dirección física del local (por nombre, vacío si no existe)
+        const address = getCellByName(colDireccion, '');
 
-        // Índice 11 (Col L): Teléfono WhatsApp
-        const phone = sanitizeWhatsApp(getCell(11));
+        // Teléfono WhatsApp (por nombre, vacío si no existe)
+        const phone = sanitizeWhatsApp(getCellByName(colWhatsapp, ''));
 
-        // Índice 12 (Col M): Urgencias 24 hs (SI/NO)
-        const urgencias24 = parseBooleanCell(getCell(12));
+        // Urgencias 24 hs (SI/NO) (por nombre, vacío si no existe)
+        const urgencias24 = parseBooleanCell(getCellByName(colUrgencias, ''));
 
-        // Índice 13 (Col N): Matrícula / Habilitación oficial (SI/NO)
-        const matriculado = parseBooleanCell(getCell(13));
+        // Matrícula / Habilitación oficial (por nombre, vacío si no existe)
+        const matriculado = parseBooleanCell(getCellByName(findColPorNombre('matriculado', -1), ''));
 
-        // Índice 16 (Col Q): Descripción de servicios y horarios
-        const descripcionServicios = getCell(16);
+        // Descripción de servicios y horarios (por nombre, vacío si no existe)
+        const descripcionServicios = getCellByName(colDescripcion, '');
 
         // Columna "verificado" (SI / NO), ubicada por nombre
         const verificado = parseBooleanCell(getCell(colVerificado));
