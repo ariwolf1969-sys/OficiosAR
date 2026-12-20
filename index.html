@@ -2427,8 +2427,18 @@
         `);
       }
 
-      // Agregar perfiles destacados del CSV (destacado === true y con dirección)
-      const destacados = PROFESSIONALS.filter(p => p.destacado === true && p.address && p.address.trim() !== '');
+      // Agregar perfiles destacados del CSV (destacado === true, con dirección y zona filtrada)
+      const destacados = PROFESSIONALS.filter(p => {
+        if (p.destacado !== true || !p.address || p.address.trim() === '') return false;
+        if (!currentSponsorCarouselZone || currentSponsorCarouselZone === 'Todos') return true;
+        const zona = (p.zone || '').toLowerCase();
+        const barrios = (p.barrios || '').toLowerCase();
+        const zonaFiltrada = currentSponsorCarouselZone.toLowerCase();
+        if (zonaFiltrada.includes('capital') || zonaFiltrada.includes('caba')) {
+          return zona.includes('capital') || zona.includes('caba') || barrios.includes('capital') || barrios.includes('caba');
+        }
+        return zona.includes(zonaFiltrada) || barrios.includes(zonaFiltrada);
+      });
       destacados.forEach(pro => {
         const waText = 'Hola, vi tu perfil destacado en OficiosAR y me interesa contratar tus servicios.';
         slots.push(`
