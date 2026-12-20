@@ -68,7 +68,7 @@
   </script>
   <style>
     body {
-      background: linear-gradient(180deg, #0A3459 0%, #0F4C81 50%, #1E6FB0 100%);
+      background: linear-gradient(-45deg, #0A3459, #0F4C81, #1E6FB0, #0A3459);
       background-size: 400% 400%;
       animation: gradientMove 15s ease infinite;
       color: #E6F3FF;
@@ -222,7 +222,7 @@
     #directorio #categoryStrip .cat-pill {
       background-color: rgba(255, 255, 255, .1);
       border-color: rgba(147, 197, 253, .45);
-      color: #DBEEFF;
+      color: #0A3459;
     }
 
     #directorio #categoryStrip .cat-pill.bg-slate-900 {
@@ -327,7 +327,7 @@
         <button type="button" onclick="openAllTradesModal()" class="hover:text-brand-blue transition-colors py-1 text-left">Catálogo de Oficios</button>
         <a href="#comercios-destacados" class="hover:text-brand-blue transition-colors py-1">Comercios & Sponsors</a>
         <button type="button" onclick="openDonateModal()" class="inline-flex items-center gap-1.5 text-brand-blueDark bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3.5 py-1.5 rounded-full transition text-xs font-extrabold shadow-xs group">
-          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" viewBox="0 0 24 24">
+          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
           <span>Apoyar Proyecto</span>
@@ -336,13 +336,13 @@
 
       <div class="flex items-center gap-2 sm:gap-3">
         <button type="button" onclick="openDonateModal()" class="md:hidden inline-flex items-center gap-1 text-brand-blueDark bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1.5 rounded-full text-xs font-bold">
-          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" viewBox="0 0 24 24">
+          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
           <span class="sr-only">Apoyar</span>
         </button>
         <button type="button" id="installAppNavBtn" onclick="openPwaModal()" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold text-brand-blue bg-blue-50 hover:bg-blue-100 px-3 py-2 rounded-xl border border-blue-200/80 transition">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path stroke-linecap="round" d="M10 18h4"/></svg>
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path stroke-linecap="round" d="M10 18h4"/></svg>
           Instalar app
         </button>
         <button type="button" onclick="openSupportModal()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl hover:bg-slate-100 transition">
@@ -588,7 +588,7 @@
     <div class="mb-10 bg-gradient-to-r from-blue-50 via-blue-100/70 to-blue-50 border-2 border-blue-200 rounded-3xl p-5 sm:p-7 shadow-card flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden">
       <div class="flex items-center gap-4 relative z-10">
         <div class="w-14 h-14 rounded-2xl bg-brand-blue text-white flex items-center justify-center text-3xl shrink-0 shadow-lg border border-blue-300">
-          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" viewBox="0 0 24 24">
+          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
         </div>
@@ -598,7 +598,7 @@
         </div>
       </div>
       <button type="button" onclick="openDonateModal()" class="shrink-0 bg-brand-blue hover:bg-brand-blueDark text-white font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-full shadow-lg transition duration-200 whitespace-nowrap flex items-center gap-2 transform hover:scale-105">
-        <svg class="w-4 h-4 text-[#E5004B] fill-current heart-pulse" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
         <span>Apoyar proyecto con un aporte voluntario</span>
@@ -927,7 +927,7 @@
 
       <div class="mt-6 flex flex-col gap-2.5">
         <button type="button" onclick="closeWsReminderModal(); openDonateModal();" class="w-full bg-brand-blue hover:bg-brand-blueDark text-white font-extrabold py-3.5 px-4 rounded-full text-sm shadow-md transition flex items-center justify-center gap-2 transform hover:scale-105">
-          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           <span>Abrir datos de Aporte Voluntario</span>
         </button>
         <button type="button" onclick="closeWsReminderModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-4 rounded-full text-xs transition">
@@ -1011,7 +1011,7 @@
       </button>
 
       <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-3xl mb-4 font-bold shadow-sm">
-        <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
       </div>
 
       <h3 class="font-display font-extrabold text-2xl text-slate-900">Aporte Voluntario sin Comisiones</h3>
@@ -2206,14 +2206,14 @@
 
       const pillsHtml = [
         `<button type="button" data-cat="" class="cat-pill shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs sm:text-sm transition-all duration-200 ${
-          activeCat === '' ? 'bg-slate-900 text-white border-slate-900 shadow-sm font-bold' : 'bg-white text-slate-700 border-slate-200/90 hover:border-brand-blue hover:bg-slate-50 font-medium'
+          activeCat === '' ? 'bg-slate-900 text-white border-slate-900 shadow-sm font-bold' : 'bg-white text-[#0A3459] border-slate-200/90 hover:border-brand-blue hover:bg-slate-50 font-medium'
         }"><span>🛠️</span> Todos</button>`,
         ...MASTER_CATALOG.map(cat => {
           const active = normalizeText(activeCat) === normalizeText(cat.category);
           return `<button type="button" data-cat="${escapeHtml(cat.category)}" class="cat-pill shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs sm:text-sm transition-all duration-200 ${
             active
               ? 'bg-slate-900 text-white border-slate-900 shadow-sm font-bold'
-              : 'bg-white text-slate-700 border-slate-200/90 hover:border-brand-blue hover:bg-slate-50 font-medium'
+              : 'bg-white text-[#0A3459] border-slate-200/90 hover:border-brand-blue hover:bg-slate-50 font-medium'
           }"><span>${cat.icon}</span> ${escapeHtml(cat.category)}</button>`;
         })
       ].join('');
@@ -2404,6 +2404,19 @@
         carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
       }
     }
+
+    // Auto-scroll del carousel de patrocinadores (marquee automático)
+    setInterval(() => {
+      const carousel = document.getElementById('sponsorsCarousel');
+      if (!carousel) return;
+      const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+      if (maxScroll <= 0) return;
+      if (carousel.scrollLeft >= maxScroll - 2) {
+        carousel.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        carousel.scrollBy({ left: 150, behavior: 'smooth' });
+      }
+    }, 3500);
 
     function filterSponsorsCarousel(zone, btnElement) {
       currentSponsorCarouselZone = zone;
