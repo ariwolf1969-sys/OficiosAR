@@ -293,6 +293,18 @@
       100% { transform: scale(1); }
     }
     .fav-pop { animation: favPop 0.35s ease; display: inline-block; transform-origin: center; }
+
+    body {
+      background: linear-gradient(-45deg, #0A3459, #0F4C81, #1E6FB0, #0A3459) !important;
+      background-size: 400% 400% !important;
+      animation: gradientMove 15s ease infinite !important;
+    }
+
+    #categoryStrip .cat-pill { color: #0A3459 !important; }
+    #categoryStrip .cat-pill.bg-slate-900,
+    #categoryStrip .cat-pill[class*="bg-slate-900"] { color: #FFFFFF !important; }
+
+    #installAppNavBtn svg { width: 28px !important; height: 28px !important; min-width: 28px !important; }
   </style>
 </head>
 <body class="text-white antialiased selection:bg-brand-blue selection:text-white font-sans min-h-screen flex flex-col">
