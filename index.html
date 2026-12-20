@@ -2604,10 +2604,10 @@
       const contactUrl = buildWhatsAppUrl(pro);
 
       return `
-        <article class="rounded-3xl border p-6 flex flex-col justify-between group ${isFeatured ? 'card-destacado shadow-card' : 'bg-white border-slate-200/90 shadow-card hover:shadow-card-hover'}">
+        <article class="w-[290px] sm:w-[340px] shrink-0 rounded-3xl border p-6 flex flex-col group ${isFeatured ? 'card-destacado shadow-card' : 'bg-white border-slate-200/90 shadow-card hover:shadow-card-hover'}">
           <div>
             <div class="flex items-start gap-4">
-              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-blue to-brand-blueDark text-white font-display font-extrabold text-xl flex items-center justify-center shrink-0">${escapeHtml(initials)}</div>
+              <div class="w-16 h-16 rounded-full bg-gradient-to-br from-brand-blue to-brand-blueDark text-white font-display font-extrabold text-xl flex items-center justify-center shrink-0">${escapeHtml(initials)}</div>
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-[#0A3459] bg-brand-blueLight px-2.5 py-1 rounded-full">${escapeHtml(pro.oficio)}</span>
@@ -2615,7 +2615,7 @@
                     <svg class="w-4 h-4" fill="${isFavorite(pro.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
                   </button>
                 </div>
-                <h3 class="font-display font-extrabold text-lg text-slate-900 mt-2">${escapeHtml(pro.name)}</h3>
+                <h3 class="font-display font-extrabold text-xl text-slate-900 mt-2">${escapeHtml(pro.name)}</h3>
                 ${pro.ownerName ? `<p class="text-xs text-slate-600 font-semibold">Titular: ${escapeHtml(pro.ownerName)}</p>` : ''}
                 <p class="text-xs text-slate-500 font-medium">${escapeHtml(pro.category)} · ${escapeHtml(pro.zone)}</p>
               </div>
