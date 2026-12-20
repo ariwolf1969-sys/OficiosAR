@@ -68,8 +68,16 @@
   </script>
   <style>
     body {
-      background: linear-gradient(180deg, #102A72 0%, #0B1E4B 42%, #081633 100%);
+      background: linear-gradient(180deg, #0A3459 0%, #0F4C81 50%, #1E6FB0 100%);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
       color: #E6F3FF;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     header {
@@ -287,7 +295,7 @@
     .fav-pop { animation: favPop 0.35s ease; display: inline-block; transform-origin: center; }
   </style>
 </head>
-<body class="bg-slate-50/80 text-slate-800 antialiased selection:bg-brand-blue selection:text-white font-sans min-h-screen flex flex-col">
+<body class="text-white antialiased selection:bg-brand-blue selection:text-white font-sans min-h-screen flex flex-col">
 
   <!-- TOP BANNER MONETIZADO Y VERIFICACIÓN -->
   <div id="topBanner" class="bg-gradient-to-r from-slate-900 via-brand-blueDark to-slate-900 text-white text-xs sm:text-sm py-2.5 px-4 relative shadow-inner z-50">
@@ -461,13 +469,13 @@
       <div id="resultsAnchor" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-5 border-b border-slate-100">
         <div>
           <div class="flex flex-wrap items-center gap-3">
-            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight">Directorio de Oficios y Locales Fijos</h2>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight">Directorio de Oficios y Locales Fijos</h2>
             <span id="dataStatusBadge" class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
               <span class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span>
               Cargando perfiles publicados...
             </span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Perfiles cargados desde la planilla pública del directorio.</p>
+          <p class="text-xs sm:text-sm text-[#B8D4F0] mt-1">Perfiles cargados desde la planilla pública del directorio.</p>
         </div>
         <button type="button" onclick="resetAllFilters()" class="self-start sm:self-auto text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-blueDark hover:underline shrink-0">
           Limpiar filtros
@@ -506,28 +514,28 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
           <label for="filterCategory" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Categoría principal</label>
-          <select id="filterCategory" class="w-full rounded-xl border border-slate-300/80 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
+          <select id="filterCategory" class="w-full rounded-xl border border-slate-300/80 bg-white focus:bg-white px-3.5 py-2.5 text-sm font-medium text-[#0A3459] focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
             <option value="">Todas las categorías</option>
           </select>
         </div>
 
         <div>
           <label for="filterOficio" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Oficio / Rubro</label>
-          <select id="filterOficio" class="w-full rounded-xl border border-slate-300/80 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
+          <select id="filterOficio" class="w-full rounded-xl border border-slate-300/80 bg-white focus:bg-white px-3.5 py-2.5 text-sm font-medium text-[#0A3459] focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
             <option value="">Todos los oficios</option>
           </select>
         </div>
 
         <div>
           <label for="filterZone" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Zona principal</label>
-          <select id="filterZone" class="w-full rounded-xl border border-slate-300/80 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
+          <select id="filterZone" class="w-full rounded-xl border border-slate-300/80 bg-white focus:bg-white px-3.5 py-2.5 text-sm font-medium text-[#0A3459] focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
             <option value="">Todas las zonas</option>
           </select>
         </div>
 
         <div>
           <label for="filterNeighborhood" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Barrio (48 CABA + ZN)</label>
-          <select id="filterNeighborhood" class="w-full rounded-xl border border-slate-300/80 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
+          <select id="filterNeighborhood" class="w-full rounded-xl border border-slate-300/80 bg-white focus:bg-white px-3.5 py-2.5 text-sm font-medium text-[#0A3459] focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
             <option value="">Todos los barrios</option>
           </select>
         </div>
@@ -536,17 +544,17 @@
       <!-- Checkboxes + Ordenamiento -->
       <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-3">
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-blue-50 hover:bg-blue-100/70 border border-blue-200 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-brand-blueDark transition-all">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#1E4E79] hover:bg-[#1E4E79]/90 border border-[#4A90D9] px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white transition-all">
             <input id="filterDestacado" type="checkbox" class="w-4 h-4 accent-brand-blue rounded cursor-pointer" />
             <span>⭐ Solo Patrocinados / Destacados</span>
           </label>
 
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-blue-50/80 hover:bg-blue-100/70 border border-blue-200/80 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-brand-blue transition-all">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#1E4E79] hover:bg-[#1E4E79]/90 border border-[#4A90D9] px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white transition-all">
             <input id="filterMatriculado" type="checkbox" class="w-4 h-4 accent-brand-blue rounded cursor-pointer" />
             <span>🏅 Solo Matriculados / Habilitados</span>
           </label>
 
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-blue-50/80 hover:bg-blue-100/70 border border-blue-200/80 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-brand-blue transition-all">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#1E4E79] hover:bg-[#1E4E79]/90 border border-[#4A90D9] px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white transition-all">
             <input id="filterUrgencias" type="checkbox" class="w-4 h-4 accent-brand-blue rounded cursor-pointer" />
             <span class="flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-brand-blue pulse-dot"></span>
@@ -554,7 +562,7 @@
             </span>
           </label>
 
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-blue-50 hover:bg-blue-100 border border-blue-200 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-brand-blue transition-all" title="Mostrá solo los profesionales y locales que guardaste">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#1E4E79] hover:bg-[#1E4E79]/90 border border-[#4A90D9] px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white transition-all" title="Mostrá solo los profesionales y locales que guardaste">
             <input id="filterFavorites" type="checkbox" class="w-4 h-4 accent-brand-blue rounded cursor-pointer" />
             <span class="flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
@@ -564,10 +572,10 @@
         </div>
 
         <div class="flex items-center justify-between md:justify-end gap-4 text-xs sm:text-sm">
-          <span id="resultsCount" class="font-bold text-slate-600">Cargando directorio...</span>
+          <span id="resultsCount" class="font-bold text-white">Cargando directorio...</span>
           <div class="flex items-center gap-2">
-            <span class="text-xs text-slate-400 font-medium hidden sm:inline">Ordenar:</span>
-            <select id="sortOrder" aria-label="Ordenar resultados" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-blue">
+            <span class="text-xs text-white font-medium hidden sm:inline">Ordenar:</span>
+            <select id="sortOrder" aria-label="Ordenar resultados" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-[#0A3459] focus:outline-none focus:ring-2 focus:ring-brand-blue">
               <option value="destacado">⭐ Destacados primero</option>
               <option value="name">Alfabético (A-Z)</option>
             </select>
@@ -580,7 +588,7 @@
     <div class="mb-10 bg-gradient-to-r from-blue-50 via-blue-100/70 to-blue-50 border-2 border-blue-200 rounded-3xl p-5 sm:p-7 shadow-card flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden">
       <div class="flex items-center gap-4 relative z-10">
         <div class="w-14 h-14 rounded-2xl bg-brand-blue text-white flex items-center justify-center text-3xl shrink-0 shadow-lg border border-blue-300">
-          <svg class="w-8 h-8 text-white fill-current heart-pulse" viewBox="0 0 24 24">
+          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" viewBox="0 0 24 24">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
         </div>
@@ -590,7 +598,7 @@
         </div>
       </div>
       <button type="button" onclick="openDonateModal()" class="shrink-0 bg-brand-blue hover:bg-brand-blueDark text-white font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-full shadow-lg transition duration-200 whitespace-nowrap flex items-center gap-2 transform hover:scale-105">
-        <svg class="w-4 h-4 text-brand-blueDark fill-current heart-pulse" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-[#E5004B] fill-current heart-pulse" viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
         <span>Apoyar proyecto con un aporte voluntario</span>
@@ -863,7 +871,7 @@
       <div class="px-6 sm:px-8 pb-6 space-y-4">
         <div>
           <label for="sugTipo" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">¿Sobre qué querés contarnos?</label>
-          <select id="sugTipo" class="w-full rounded-xl border border-slate-300/80 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
+          <select id="sugTipo" class="w-full rounded-xl border border-slate-300/80 bg-white focus:bg-white px-3.5 py-2.5 text-sm font-medium text-[#0A3459] focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition">
             <option value="Servicio o rubro nuevo">Servicio o rubro que falta</option>
             <option value="Funcionalidad nueva">Funcionalidad nueva</option>
             <option value="Mejora o cambio">Mejora o cambio</option>
@@ -1001,7 +1009,7 @@
       </button>
 
       <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-3xl mb-4 font-bold shadow-sm">
-        <svg class="w-8 h-8 text-brand-blue fill-current heart-pulse" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
       </div>
 
       <h3 class="font-display font-extrabold text-2xl text-slate-900">Aporte Voluntario sin Comisiones</h3>
