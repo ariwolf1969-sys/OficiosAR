@@ -1861,7 +1861,7 @@
       if (typeof raw === 'boolean') return raw;
       const norm = normalizeText(raw);
       if (!norm) return false;
-      return ['si', 'yes', 'true', '1', 's', 'x', 'aprobado'].includes(norm);
+      return ['si', 'yes', 'true', '1', 's', 'x', 'verdadero', 'aprobado'].includes(norm);
     }
 
     function parseNeighborhoods(raw) {
