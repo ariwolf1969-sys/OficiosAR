@@ -661,6 +661,41 @@
   </main>
 
   <!-- PILAR 2 DE MONETIZACIÓN: CARRUSEL ESCALABLE DE COMERCIOS / SPONSORS DEL BARRIO CON MAPA -->
+
+  <!-- COMERCIOS DESTACADOS DE TU ZONA -->
+  <section id="comercios-destacados-zona" class="bg-slate-900 py-14 sm:py-18 border-y border-slate-800 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Encabezado -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 px-3 py-1 rounded-full mb-2">Comercios destacados</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">Comercios Destacados de tu Zona</h2>
+          <p class="text-slate-300 text-sm mt-1">Locales físicos destacados con plan activo. Hacé clic para contactar por WhatsApp.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="https://wa.me/5491155976414?text=Hola,%20quisiera%20destacar%20mi%20comercio%20en%20OficiosAR" target="_blank" rel="noopener noreferrer" class="bg-[#0D6B5F] hover:bg-[#0E7C68] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition shadow-lg text-center" onclick="trackWhatsAppClick('consultar_destacados_zona')">
+            📢 Destacar mi negocio
+          </a>
+        </div>
+      </div>
+
+      <!-- Carrusel de perfiles destacados por zona -->
+      <div id="comerciosZonaCarousel" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-2">
+        <!-- Tarjetas renderizadas por JS: ver renderZonaDestacadosCarousel() -->
+      </div>
+      <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-800/50">
+        <button type="button" onclick="scrollZonaDestacados('left')" aria-label="Anterior comercio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <span class="text-xs text-[#CBD5E1] font-medium">Deslizá para ver más destacados</span>
+        <button type="button" onclick="scrollZonaDestacados('right')" aria-label="Siguiente comercio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <section id="comercios-destacados" class="text-white py-14 sm:py-18 border-y border-slate-800 relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -2458,6 +2493,61 @@
       carousel.innerHTML = slots.join('');
     }
 
+    // CARRUSEL DE COMERCIOS DESTACADOS DE TU ZONA (perfiles con destacado=TRUE y dirección)
+    function renderZonaDestacadosCarousel() {
+      const carousel = document.getElementById('comerciosZonaCarousel');
+      if (!carousel) return;
+
+      const destacados = PROFESSIONALS.filter(p => {
+        if (p.destacado !== true || !p.address || p.address.trim() === '') return false;
+        return true;
+      });
+
+      // Si no hay destacados, mostrar cartel "Próximamente"
+      if (destacados.length === 0) {
+        carousel.innerHTML = `
+          <div class="w-[290px] sm:w-[340px] shrink-0 snap-start bg-slate-800/90 border border-slate-700/80 rounded-3xl p-6 flex flex-col items-center text-center text-slate-400 group">
+            <div class="w-16 h-16 rounded-full bg-slate-700 flex items-center justify-center mx-auto mb-4 text-2xl">🏪</div>
+            <h3 class="font-display font-extrabold text-xl text-slate-300 mb-2">Próximamente</h3>
+            <p class="text-sm leading-relaxed">Pronto tendremos comercios destacados en tu zona.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const slots = [];
+      destacados.forEach(pro => {
+        const waText = 'Hola, vi tu perfil destacado en OficiosAR y me interesa contratar tus servicios.';
+        const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((pro.address || '') + ' ' + (pro.zone || ''));
+        slots.push(`
+          <div class="w-[290px] sm:w-[340px] shrink-0 snap-start bg-amber-50 border border-amber-200/80 rounded-3xl p-6 flex flex-col items-center text-center hover:border-amber-400/60 transition shadow-lg group">
+            <div class="w-16 h-16 rounded-full bg-amber-500 flex items-center justify-center mx-auto mb-4 text-2xl">⭐</div>
+            <h3 class="font-display font-extrabold text-xl text-[#0A3459] mb-2">${escapeHtml(pro.name || 'Sin nombre')}</h3>
+            <p class="text-xs text-[#0A3459] mb-2 font-bold uppercase tracking-wide">${escapeHtml(pro.category || '')}</p>
+            <p class="text-xs text-[#0A3459] mb-2">${escapeHtml(pro.zone || '')}</p>
+            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-brand-blue hover:underline mb-4 leading-relaxed line-clamp-1">${escapeHtml(pro.address || '')}</a>
+            <p class="text-sm text-[#0A3459] mb-4 leading-relaxed line-clamp-2">${escapeHtml(pro.descripcionServicios || '')}</p>
+            <a href="https://wa.me/${pro.phone ? pro.phone.replace(/[^0-9+]/g, '') : ''}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener noreferrer" class="w-full bg-[#0D6B5F] hover:bg-[#0E7C68] text-white font-bold text-sm py-3 px-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2 inline-block whitespace-nowrap">
+              💬 Contactar por WhatsApp
+            </a>
+          </div>
+        `);
+      });
+
+      carousel.innerHTML = slots.join('');
+    }
+
+    function scrollZonaDestacados(direction) {
+      const carousel = document.getElementById('comerciosZonaCarousel');
+      if (!carousel) return;
+      const scrollAmount = 350;
+      if (direction === 'left') {
+        carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      } else {
+        carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      }
+    }
+
     function renderSponsorsCarousel() {
       renderAvailableSlots();
     }
@@ -2497,6 +2587,7 @@
         btnElement.classList.add('bg-brand-blue', 'text-white', 'font-extrabold');
       }
       renderSponsorsCarousel();
+      renderZonaDestacadosCarousel();
     }
 
     function openSponsorsModal() {
