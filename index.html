@@ -700,9 +700,9 @@
         </div>
       </div>
 
-      <!-- Carrusel de 10 slots disponibles + perfiles destacados (hasta 3 filas) -->
-      <div id="sponsorsCarousel" class="flex flex-col gap-4 py-2">
-        <!-- Filas renderizadas por JS: ver renderAvailableSlots() -->
+      <!-- Carrusel de 10 slots disponibles -->
+      <div id="sponsorsCarousel" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-2">
+        <!-- Slots renderizados por JS: ver renderAvailableSlots() -->
       </div>
       <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-800/50">
         <button type="button" onclick="scrollSponsors('left')" aria-label="Anterior espacio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
@@ -710,60 +710,6 @@
         </button>
         <span class="text-xs text-[#CBD5E1] font-medium">Deslizá para ver más espacios</span>
         <button type="button" onclick="scrollSponsors('right')" aria-label="Siguiente espacio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMERCIOS DESTACADOS DE TU ZONA -->
-  <section id="comercios-zona" class="bg-slate-900 py-14 sm:py-18 border-t border-slate-800 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Encabezado -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-        <div>
-          <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 px-3 py-1 rounded-full mb-2">Comercios destacados</span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">Comercios Destacados de tu Zona</h2>
-          <p class="text-slate-300 text-sm mt-1">Perfiles verificados con plan destacado, ordenados por relevancia.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a href="https://wa.me/5491155976414?text=Hola,%20quisiera%20destacar%20mi%20comercio%20en%20OficiosAR" target="_blank" rel="noopener noreferrer" class="bg-[#0D6B5F] hover:bg-[#0E7C68] text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition shadow-lg text-center" onclick="trackWhatsAppClick('consultar_destacados_zona')">
-            📢 Destacar mi negocio
-          </a>
-        </div>
-      </div>
-
-      <!-- Filtros rápidos por zona para el carrusel de zona + Botones de navegación -->
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-800/80">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs text-slate-400 font-semibold mr-1">Filtrar por zona:</span>
-          <button type="button" onclick="filterZonaCarousel('', this)" class="zona-zone-btn bg-amber-500 text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full transition">Todos</button>
-          <button type="button" onclick="filterZonaCarousel('San Isidro', this)" class="zona-zone-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs px-3.5 py-1.5 rounded-full transition">San Isidro</button>
-          <button type="button" onclick="filterZonaCarousel('Vicente López', this)" class="zona-zone-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs px-3.5 py-1.5 rounded-full transition">Vicente López</button>
-          <button type="button" onclick="filterZonaCarousel('Capital Federal', this)" class="zona-zone-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs px-3.5 py-1.5 rounded-full transition">CABA</button>
-        </div>
-
-        <div class="flex items-center gap-2 self-end sm:self-auto">
-          <button type="button" onclick="scrollZonaCarousel('left')" aria-label="Anterior comercio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-          </button>
-          <button type="button" onclick="scrollZonaCarousel('right')" aria-label="Siguiente comercio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Carrusel de perfiles destacados por zona (hasta 3 filas) -->
-      <div id="comerciosZonaCarousel" class="flex flex-col gap-4 py-2">
-        <!-- Filas renderizadas por JS: ver renderZonaCarousel() -->
-      </div>
-      <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-800/50">
-        <button type="button" onclick="scrollZonaCarousel('left')" aria-label="Anterior espacio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-        </button>
-        <span class="text-xs text-[#CBD5E1] font-medium">Deslizá para ver más destacados</span>
-        <button type="button" onclick="scrollZonaCarousel('right')" aria-label="Siguiente espacio" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
@@ -1788,7 +1734,6 @@
     let currentFiltered = [];
     let visibleCount = PAGE_SIZE;
     let currentSponsorCarouselZone = '';
-    let currentZonaCarouselZone = '';
 
     // ===== SISTEMA DE FAVORITOS (GUARDADOS EN EL CELULAR DEL USUARIO) =====
     const FAV_STORAGE_KEY = 'oficiosar_favorites_v1';
@@ -2428,7 +2373,6 @@
       renderCategoryStrip();
       renderMasterCatalogModal();
       renderSponsorsCarousel();
-      renderZonaCarousel();
     }
 
     // RENDERIZAR MODAL DE CATÁLOGO MAESTRO
@@ -2465,30 +2409,14 @@
     }
 
     // SPONSORS / ESPACIOS DISPONIBLES PARA COMERCIOS (10 SLOTS + PERFILES DESTACADOS DEL CSV)
-    // Soporta hasta 3 filas (30 items). Cada fila es un contenedor independiente con scroll propio.
     function renderAvailableSlots() {
       const carousel = document.getElementById('sponsorsCarousel');
       if (!carousel) return;
       const waUrl = 'https://wa.me/5491155976414?text=' + encodeURIComponent('Hola, me interesa contratar un espacio publicitario para mi comercio en OficiosAR');
-
-      // Filtrar perfiles destacados del CSV según zona seleccionada
-      const destFiltrados = PROFESSIONALS.filter(p => {
-        if (p.destacado !== true || !p.address || p.address.trim() === '') return false;
-        if (!currentSponsorCarouselZone || currentSponsorCarouselZone === 'Todos') return true;
-        const zona = (p.zone || '').toLowerCase();
-        const barrios = (p.barrios || '').toLowerCase();
-        const zonaFiltrada = currentSponsorCarouselZone.toLowerCase();
-        if (zonaFiltrada.includes('capital') || zonaFiltrada.includes('caba')) {
-          return zona.includes('capital') || zona.includes('caba') || barrios.includes('capital') || barrios.includes('caba');
-        }
-        return zona.includes(zonaFiltrada) || barrios.includes(zonaFiltrada);
-      });
-
-      // Construir slots: 10 espacios disponibles + perfiles destacados filtrados
       const slots = [];
       for (let i = 1; i <= 10; i++) {
         slots.push(`
-          <div class="sponsor-card shrink-0 snap-start bg-slate-800/90 border border-slate-700/80 rounded-3xl p-6 flex flex-col items-center text-center hover:border-blue-400/60 transition shadow-lg group">
+          <div class="w-[290px] sm:w-[340px] shrink-0 snap-start bg-slate-800/90 border border-slate-700/80 rounded-3xl p-6 flex flex-col items-center text-center hover:border-blue-400/60 transition shadow-lg group">
             <div class="w-16 h-16 rounded-full bg-slate-700 flex items-center justify-center mx-auto mb-4 text-2xl">🏪</div>
             <h3 class="font-display font-extrabold text-xl text-white mb-2">Espacio disponible para tu comercio</h3>
             <p class="text-slate-400 text-sm mb-6 leading-relaxed">Publicitá tu negocio en OficiosAR y llegá a miles de vecinos de San Isidro, Vicente López y CABA.</p>
@@ -2500,10 +2428,11 @@
       }
 
       // Agregar perfiles destacados del CSV (destacado === true y con dirección)
-      destFiltrados.forEach(pro => {
+      const destacados = PROFESSIONALS.filter(p => p.destacado === true && p.address && p.address.trim() !== '');
+      destacados.forEach(pro => {
         const waText = 'Hola, vi tu perfil destacado en OficiosAR y me interesa contratar tus servicios.';
         slots.push(`
-          <div class="sponsor-card shrink-0 snap-start bg-amber-50 border border-amber-200/80 rounded-3xl p-6 flex flex-col items-center text-center hover:border-amber-400/60 transition shadow-lg group">
+          <div class="w-[290px] sm:w-[340px] shrink-0 snap-start bg-amber-50 border border-amber-200/80 rounded-3xl p-6 flex flex-col items-center text-center hover:border-amber-400/60 transition shadow-lg group">
             <div class="w-16 h-16 rounded-full bg-amber-500 flex items-center justify-center mx-auto mb-4 text-2xl">⭐</div>
             <h3 class="font-display font-extrabold text-xl text-[#0A3459] mb-2">${escapeHtml(pro.name || 'Sin nombre')}</h3>
             <p class="text-xs text-[#0A3459] mb-2 font-bold uppercase tracking-wide">${escapeHtml(pro.category || '')}</p>
@@ -2516,102 +2445,11 @@
         `);
       });
 
-      // Dividir en filas de máximo 10 items cada una (hasta 3 filas = 30 items)
-      const filas = [];
-      const maxPorFila = 10;
-      for (let f = 0; f < Math.ceil(slots.length / maxPorFila); f++) {
-        const slice = slots.slice(f * maxPorFila, (f + 1) * maxPorFila);
-        filas.push(`
-          <div class="sponsor-row flex gap-4 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-2">
-            ${slice.join('')}
-          </div>
-        `);
-      }
-
-      carousel.innerHTML = filas.join('');
+      carousel.innerHTML = slots.join('');
     }
 
     function renderSponsorsCarousel() {
       renderAvailableSlots();
-    }
-
-    // CARRUSEL DE COMERCIOS DESTACADOS POR ZONA (misma lógica de filas y destacados)
-    function renderZonaCarousel() {
-      const carousel = document.getElementById('comerciosZonaCarousel');
-      if (!carousel) return;
-
-      // Filtrar perfiles destacados del CSV según zona seleccionada
-      const destFiltrados = PROFESSIONALS.filter(p => {
-        if (p.destacado !== true || !p.address || p.address.trim() === '') return false;
-        if (!currentZonaCarouselZone || currentZonaCarouselZone === 'Todos') return true;
-        const zona = (p.zone || '').toLowerCase();
-        const barrios = (p.barrios || '').toLowerCase();
-        const zonaFiltrada = currentZonaCarouselZone.toLowerCase();
-        if (zonaFiltrada.includes('capital') || zonaFiltrada.includes('caba')) {
-          return zona.includes('capital') || zona.includes('caba') || barrios.includes('capital') || barrios.includes('caba');
-        }
-        return zona.includes(zonaFiltrada) || barrios.includes(zonaFiltrada);
-      });
-
-      // Construir slots solo con perfiles destacados filtrados
-      const slots = [];
-      destFiltrados.forEach(pro => {
-        const waText = 'Hola, vi tu perfil destacado en OficiosAR y me interesa contratar tus servicios.';
-        slots.push(`
-          <div class="sponsor-card shrink-0 snap-start bg-amber-50 border border-amber-200/80 rounded-3xl p-6 flex flex-col items-center text-center hover:border-amber-400/60 transition shadow-lg group">
-            <div class="w-16 h-16 rounded-full bg-amber-500 flex items-center justify-center mx-auto mb-4 text-2xl">⭐</div>
-            <h3 class="font-display font-extrabold text-xl text-[#0A3459] mb-2">${escapeHtml(pro.name || 'Sin nombre')}</h3>
-            <p class="text-xs text-[#0A3459] mb-2 font-bold uppercase tracking-wide">${escapeHtml(pro.category || '')}</p>
-            <p class="text-sm text-[#0A3459] mb-4 leading-relaxed line-clamp-2">${escapeHtml(pro.descripcionServicios || '')}</p>
-            <p class="text-xs text-slate-600 mb-4">${escapeHtml(pro.address || '')} · ${escapeHtml(pro.zone || '')}</p>
-            <a href="https://wa.me/${pro.phone ? pro.phone.replace(/[^0-9+]/g, '') : ''}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener noreferrer" class="w-full bg-[#0D6B5F] hover:bg-[#0E7C68] text-white font-bold text-sm py-3 px-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2 inline-block whitespace-nowrap">
-              💬 Contactar por WhatsApp
-            </a>
-          </div>
-        `);
-      });
-
-      // Dividir en filas de máximo 10 items cada una (hasta 3 filas = 30 items)
-      const filas = [];
-      const maxPorFila = 10;
-      for (let f = 0; f < Math.ceil(slots.length / maxPorFila); f++) {
-        const slice = slots.slice(f * maxPorFila, (f + 1) * maxPorFila);
-        filas.push(`
-          <div class="sponsor-row flex gap-4 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-2">
-            ${slice.join('')}
-          </div>
-        `);
-      }
-
-      carousel.innerHTML = filas.join('');
-    }
-
-    function filterZonaCarousel(zone, btnElement) {
-      currentZonaCarouselZone = zone;
-      document.querySelectorAll('.zona-zone-btn').forEach(b => {
-        if (b.textContent.trim() === zone || (zone === '' && b.textContent.trim() === 'Todos')) {
-          b.classList.remove('bg-slate-800', 'text-slate-300');
-          b.classList.add('bg-amber-500', 'text-white');
-        } else {
-          b.classList.remove('bg-amber-500', 'text-white');
-          b.classList.add('bg-slate-800', 'text-slate-300');
-        }
-      });
-      renderZonaCarousel();
-    }
-
-    function scrollZonaCarousel(direction) {
-      const carousel = document.getElementById('comerciosZonaCarousel');
-      if (!carousel) return;
-      const rows = carousel.querySelectorAll('.sponsor-row');
-      if (rows.length === 0) return;
-      const firstRow = rows[0];
-      const scrollAmount = 350;
-      if (direction === 'left') {
-        firstRow.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-      } else {
-        firstRow.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-      }
     }
 
     function scrollSponsors(direction) {
