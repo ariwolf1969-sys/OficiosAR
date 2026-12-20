@@ -2118,6 +2118,8 @@
       );
       const startIdx = isHeader ? 1 : 0;
 
+      console.log('DEBUG CSV: filas a procesar:', rows.length - startIdx, '(total:', rows.length + ')');
+
       for (let i = startIdx; i < rows.length; i++) {
         const r = rows[i];
         const getCell = idx => (idx >= 0 && idx < r.length ? String(r[idx] || '').trim() : '');
@@ -2183,7 +2185,10 @@
         const verificado = parseBooleanCell(getCell(colVerificado));
 
         // Columna "destacado" (SI / NO), ubicada por nombre
-        const destacado = parseBooleanCell(getCell(colDestacado));
+        const destacadoRaw = getCell(colDestacado);
+        const destacado = parseBooleanCell(destacadoRaw);
+
+        console.log('DEBUG CSV fila', i, ':', 'nombre_comercial=', nombreComercial, 'destacadoRaw=', destacadoRaw, 'destacadoParsed=', destacado);
 
         // ID ESTABLE PARA QUE LOS FAVORITOS SOBREVIVAN A REORDENAMIENTOS DE LA PLANILLA
         const idSlug = normalizeText(`${name} ${oficio}`).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || `fila-${i}`;
