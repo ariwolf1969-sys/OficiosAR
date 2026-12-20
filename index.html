@@ -68,9 +68,9 @@
   </script>
   <style>
     body {
-      background: linear-gradient(-45deg, #0A3459, #0F4C81, #1E6FB0, #0A3459);
-      background-size: 400% 400%;
-      animation: gradientMove 15s ease infinite;
+      background: linear-gradient(-45deg, #0A3459, #0F4C81, #1E6FB0, #0A3459) !important;
+      background-size: 400% 400% !important;
+      animation: gradientMove 15s ease infinite !important;
       color: #E6F3FF;
     }
 
@@ -314,7 +314,7 @@
   </div>
 
   <!-- NAVBAR STICKY CON BOTÓN DE CORAZÓN PULSANTE -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 shadow-sm transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-2.5 shrink-0 group">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-blue to-blue-900 flex items-center justify-center text-white font-display font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform duration-200">O</div>
@@ -327,7 +327,7 @@
         <button type="button" onclick="openAllTradesModal()" class="hover:text-brand-blue transition-colors py-1 text-left">Catálogo de Oficios</button>
         <a href="#comercios-destacados" class="hover:text-brand-blue transition-colors py-1">Comercios & Sponsors</a>
         <button type="button" onclick="openDonateModal()" class="inline-flex items-center gap-1.5 text-brand-blueDark bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3.5 py-1.5 rounded-full transition text-xs font-extrabold shadow-xs group">
-          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
+          <svg class="w-8 h-8 text-[#E5004B] heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
           <span>Apoyar Proyecto</span>
@@ -336,7 +336,7 @@
 
       <div class="flex items-center gap-2 sm:gap-3">
         <button type="button" onclick="openDonateModal()" class="md:hidden inline-flex items-center gap-1 text-brand-blueDark bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1.5 rounded-full text-xs font-bold">
-          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
+          <svg class="w-8 h-8 text-[#E5004B] heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
           <span class="sr-only">Apoyar</span>
@@ -416,7 +416,7 @@
   </section>
 
   <!-- TIRA DE CATEGORÍAS -->
-  <section id="oficios-populares" class="bg-white border-b border-slate-200/80 shadow-sm py-6">
+  <section id="oficios-populares" class="border-b border-slate-200/80 shadow-sm py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between mb-4">
         <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900">¿Qué servicio o local buscás hoy?</h2>
@@ -431,7 +431,7 @@
     </div>
   </section>
 
-  <section id="empleos" class="bg-blue-50/70 border-b border-blue-100 py-12 sm:py-16">
+  <section id="empleos" class="border-b border-blue-100 py-12 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div>
@@ -465,7 +465,7 @@
   <main id="directorio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex-1">
 
     <!-- Panel de Filtros Container -->
-    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-card p-5 sm:p-7 mb-10 transition-all">
+    <div class="border border-slate-200/90 shadow-card p-5 sm:p-7 mb-10 transition-all">
       <div id="resultsAnchor" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-5 border-b border-slate-100">
         <div>
           <div class="flex flex-wrap items-center gap-3">
@@ -588,7 +588,7 @@
     <div class="mb-10 bg-gradient-to-r from-blue-50 via-blue-100/70 to-blue-50 border-2 border-blue-200 rounded-3xl p-5 sm:p-7 shadow-card flex flex-col md:flex-row items-center justify-between gap-5 relative overflow-hidden">
       <div class="flex items-center gap-4 relative z-10">
         <div class="w-14 h-14 rounded-2xl bg-brand-blue text-white flex items-center justify-center text-3xl shrink-0 shadow-lg border border-blue-300">
-          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
+          <svg class="w-8 h-8 text-[#E5004B] heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
           </svg>
         </div>
@@ -598,7 +598,7 @@
         </div>
       </div>
       <button type="button" onclick="openDonateModal()" class="shrink-0 bg-brand-blue hover:bg-brand-blueDark text-white font-extrabold text-xs sm:text-sm px-7 py-3.5 rounded-full shadow-lg transition duration-200 whitespace-nowrap flex items-center gap-2 transform hover:scale-105">
-        <svg class="w-4 h-4 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-[#E5004B] heart-pulse" fill="#E5004B" viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
         </svg>
         <span>Apoyar proyecto con un aporte voluntario</span>
@@ -830,9 +830,9 @@
             <p><strong>3.2 Exención de Responsabilidad Penal:</strong> OficiosAR no es responsable por actos ilícitos, negligentes, dolosos o criminales cometidos por prestadores o usuarios en las conversaciones o trabajos derivados del contacto directo. Ante una denuncia penal, OficiosAR cooperará de buena fe con la justicia dentro del marco legal vigente.</p>
             <p><strong>3.3 Información de perfiles:</strong> Los perfiles y sus datos no deben interpretarse como una verificación de identidad, antecedentes, matrícula o calidad del servicio. Confirmá directamente la información importante antes de contratar.</p>
             <p><strong>3.4 Indemnidad:</strong> El usuario acepta mantener indemne a OficiosAR, su administrador y colaboradores frente a cualquier reclamo, daño o pérdida (incluidos gastos legales) originado en conversaciones, presupuestos, trabajos, pagos o relaciones entre vecinos y prestadores listados.</p>
-            <p><strong>3.5 Aceptación Expresa:</strong> Al marcar la casilla de aceptación y continuar, el usuario declara haber LEÍDO y COMPRENDIDO íntegramente las tres secciones de este documento (TCU, Política de Privacidad y Exención de Responsabilidad) y las acepta de forma libre y expresa.</p>
+            <p><strong>3.5 Exención total por inscripción automática:</strong> OficiosAR no verifica, certifica ni garantiza la identidad, antecedentes penales, matrículas, calidad, legalidad ni idoneidad de los prestadores publicados. La publicación de una ficha se realiza de forma automática a partir de los datos enviados por el propio prestador, quien asume la responsabilidad exclusiva por la veracidad de esa información. La aparición de un perfil no constituye recomendación ni aval de ningún tipo. OficiosAR no participa en la contratación, presupuesto, ejecución ni pago de los trabajos, y el usuario que contacta a un prestador asume todos los riesgos derivados de esa contratación. Los planes pagos (Destacado, Publicidad) otorgan únicamente mayor visibilidad y no implican verificación, certificación ni recomendación alguna.</p>
             <p><strong>3.6 Terminación y baja:</strong> El administrador de OficiosAR puede dar de baja cualquier perfil o anuncio en cualquier momento, sin necesidad de expresar causa. El prestador puede solicitar la baja de su ficha escribiendo al contacto de soporte indicado en el sitio; la baja se hará efectiva en un plazo máximo de 72 horas hábiles. Si el prestador tiene un plan pago vigente, la baja no da derecho a reembolso del período ya abonado.</p>
-            <p><strong>3.7 Confidencialidad:</strong> Los datos internos, la planilla de postulaciones, la documentación recibida y la información de contacto de los prestadores no serán compartidos con terceros salvo obligación legal o requerimiento judicial. El prestador se compromete a no divulgar información interna de la plataforma a la que pudiera acceder.</p>
+            <p><strong>3.7 Aceptación Expresa:</strong> Al marcar la casilla de aceptación y continuar, el usuario declara haber LEÍDO y COMPRENDIDO íntegramente las tres secciones de este documento (TCU, Política de Privacidad y Exención de Responsabilidad) y las acepta de forma libre y expresa.</p>
           </div>
         </div>
       </div>
@@ -927,7 +927,7 @@
 
       <div class="mt-6 flex flex-col gap-2.5">
         <button type="button" onclick="closeWsReminderModal(); openDonateModal();" class="w-full bg-brand-blue hover:bg-brand-blueDark text-white font-extrabold py-3.5 px-4 rounded-full text-sm shadow-md transition flex items-center justify-center gap-2 transform hover:scale-105">
-          <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <svg class="w-8 h-8 text-[#E5004B] heart-pulse" fill="#E5004B" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           <span>Abrir datos de Aporte Voluntario</span>
         </button>
         <button type="button" onclick="closeWsReminderModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-4 rounded-full text-xs transition">
@@ -1011,7 +1011,7 @@
       </button>
 
       <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-3xl mb-4 font-bold shadow-sm">
-        <svg class="w-8 h-8 text-[#E5004B] fill-current heart-pulse" fill="#E5004B" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="w-8 h-8 text-[#E5004B] heart-pulse" fill="#E5004B" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
       </div>
 
       <h3 class="font-display font-extrabold text-2xl text-slate-900">Aporte Voluntario sin Comisiones</h3>
@@ -2206,14 +2206,14 @@
 
       const pillsHtml = [
         `<button type="button" data-cat="" class="cat-pill shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs sm:text-sm transition-all duration-200 ${
-          activeCat === '' ? 'bg-slate-900 text-white border-slate-900 shadow-sm font-bold' : 'bg-white text-[#0A3459] border-slate-200/90 hover:border-brand-blue hover:bg-slate-50 font-medium'
+          activeCat === '' ? 'bg-slate-900 text-white border-slate-900 shadow-sm font-bold' : 'bg-white text-[#0A3459]! border-slate-200/90 hover:border-brand-blue hover:bg-slate-50 font-medium'
         }"><span>🛠️</span> Todos</button>`,
         ...MASTER_CATALOG.map(cat => {
           const active = normalizeText(activeCat) === normalizeText(cat.category);
           return `<button type="button" data-cat="${escapeHtml(cat.category)}" class="cat-pill shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs sm:text-sm transition-all duration-200 ${
             active
               ? 'bg-slate-900 text-white border-slate-900 shadow-sm font-bold'
-              : 'bg-white text-[#0A3459] border-slate-200/90 hover:border-brand-blue hover:bg-slate-50 font-medium'
+              : 'bg-white text-[#0A3459]! border-slate-200/90 hover:border-brand-blue hover:bg-slate-50 font-medium'
           }"><span>${cat.icon}</span> ${escapeHtml(cat.category)}</button>`;
         })
       ].join('');
