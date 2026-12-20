@@ -309,6 +309,11 @@
 
     html, body { overflow-x: hidden; max-width: 100%; }
     #directorio { overflow-x: hidden; max-width: 100%; }
+
+    .card-destacado {
+      border-color: #D97706 !important;
+      background-color: #FEF3C7 !important;
+    }
   </style>
 </head>
 <body class="text-white antialiased selection:bg-brand-blue selection:text-white font-sans min-h-screen flex flex-col">
@@ -2570,7 +2575,7 @@
       const contactUrl = buildWhatsAppUrl(pro);
 
       return `
-        <article class="rounded-3xl border p-6 flex flex-col justify-between group ${isFeatured ? 'border-amber-400 bg-amber-50/40 shadow-card' : 'bg-white border-slate-200/90 shadow-card hover:shadow-card-hover'}">
+        <article class="rounded-3xl border p-6 flex flex-col justify-between group ${isFeatured ? 'card-destacado shadow-card' : 'bg-white border-slate-200/90 shadow-card hover:shadow-card-hover'}">
           <div>
             <div class="flex items-start gap-4">
               <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-blue to-brand-blueDark text-white font-display font-extrabold text-xl flex items-center justify-center shrink-0">${escapeHtml(initials)}</div>
