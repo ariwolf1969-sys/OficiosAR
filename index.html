@@ -3274,6 +3274,7 @@
 
     // INICIALIZACIÓN
     updateFavoritesUi();
+    renderSponsorsCarousel(); // 10 cuadros "Espacio disponible" al cargar, sin esperar al CSV
     loadProfessionalsData();
     document.getElementById('jobSearchInput').addEventListener('input', renderJobListings);
     document.getElementById('jobZoneFilter').addEventListener('change', renderJobListings);
