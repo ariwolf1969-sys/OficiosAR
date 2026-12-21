@@ -691,6 +691,15 @@
         </div>
       </div>
 
+      <!-- Filtros rápidos por zona para el carrusel de destacados -->
+      <div class="flex flex-wrap items-center gap-2 mb-6 pb-4 border-b border-slate-800/80">
+        <span class="text-xs text-slate-400 font-semibold mr-1">Filtrar por zona:</span>
+        <button type="button" onclick="filterZonaDestacados('', this)" class="zona-destacados-btn bg-brand-blue text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full transition">Todos</button>
+        <button type="button" onclick="filterZonaDestacados('San Isidro', this)" class="zona-destacados-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs px-3.5 py-1.5 rounded-full transition">San Isidro</button>
+        <button type="button" onclick="filterZonaDestacados('Vicente López', this)" class="zona-destacados-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs px-3.5 py-1.5 rounded-full transition">Vicente López</button>
+        <button type="button" onclick="filterZonaDestacados('Capital Federal', this)" class="zona-destacados-btn bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs px-3.5 py-1.5 rounded-full transition">CABA</button>
+      </div>
+
       <!-- Carrusel de perfiles destacados por zona -->
       <div id="comerciosZonaCarousel" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-2">
         <!-- Tarjetas renderizadas por JS: ver renderZonaDestacadosCarousel() -->
@@ -1780,6 +1789,7 @@
     let currentFiltered = [];
     let visibleCount = PAGE_SIZE;
     let currentSponsorCarouselZone = '';
+    let currentZonaDestacadosZone = '';
 
     // ===== SISTEMA DE FAVORITOS (GUARDADOS EN EL CELULAR DEL USUARIO) =====
     const FAV_STORAGE_KEY = 'oficiosar_favorites_v1';
@@ -2481,16 +2491,25 @@
 
       const destacados = PROFESSIONALS.filter(p => {
         if (p.destacado !== true || !p.address || p.address.trim() === '') return false;
+        if (currentZonaDestacadosZone) {
+          const zoneNorm = normalizeText(p.zone || '');
+          const barriosNorm = Array.isArray(p.neighborhoods) ? p.neighborhoods.map(b => normalizeText(b)).join(' ') : '';
+          if (currentZonaDestacadosZone.toLowerCase().includes('capital') || currentZonaDestacadosZone.toLowerCase().includes('caba')) {
+            if (!zoneNorm.includes('capital') && !zoneNorm.includes('caba') && !barriosNorm.includes('capital') && !barriosNorm.includes('caba')) return false;
+          } else if (!zoneNorm.includes(normalizeText(currentZonaDestacadosZone)) && !barriosNorm.includes(normalizeText(currentZonaDestacadosZone))) {
+            return false;
+          }
+        }
         return true;
       });
 
-      // Si no hay destacados, mostrar cartel "Próximamente"
+      // Si no hay destacados, mostrar mensaje vacío
       if (destacados.length === 0) {
         carousel.innerHTML = `
           <div class="w-[290px] sm:w-[340px] shrink-0 snap-start bg-slate-800/90 border border-slate-700/80 rounded-3xl p-6 flex flex-col items-center text-center text-slate-400 group">
             <div class="w-16 h-16 rounded-full bg-slate-700 flex items-center justify-center mx-auto mb-4 text-2xl">🏪</div>
-            <h3 class="font-display font-extrabold text-xl text-slate-300 mb-2">Próximamente</h3>
-            <p class="text-sm leading-relaxed">Pronto tendremos comercios destacados en tu zona.</p>
+            <h3 class="font-display font-extrabold text-xl text-slate-300 mb-2">No hay destacados en esta zona</h3>
+            <p class="text-sm leading-relaxed">No hay comercios destacados en esta zona por ahora.</p>
           </div>
         `;
         return;
@@ -2591,6 +2610,18 @@
         btnElement.classList.add('bg-brand-blue', 'text-white', 'font-extrabold');
       }
       renderSponsorsCarousel();
+    }
+
+    function filterZonaDestacados(zone, btnElement) {
+      currentZonaDestacadosZone = zone;
+      document.querySelectorAll('.zona-destacados-btn').forEach(b => {
+        b.classList.remove('bg-brand-blue', 'text-white', 'font-extrabold');
+        b.classList.add('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
+      });
+      if (btnElement) {
+        btnElement.classList.remove('bg-slate-800', 'text-slate-300', 'hover:bg-slate-700');
+        btnElement.classList.add('bg-brand-blue', 'text-white', 'font-extrabold');
+      }
       renderZonaDestacadosCarousel();
     }
 
