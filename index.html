@@ -2462,34 +2462,6 @@
         `);
       }
 
-      // Agregar perfiles destacados del CSV (destacado === true, con dirección y zona filtrada)
-      const destacados = PROFESSIONALS.filter(p => {
-        if (p.destacado !== true || !p.address || p.address.trim() === '') return false;
-        if (!currentSponsorCarouselZone || currentSponsorCarouselZone === 'Todos') return true;
-        const zona = (p.zone || '').toLowerCase();
-        const barrios = (p.barrios || '').toLowerCase();
-        const zonaFiltrada = currentSponsorCarouselZone.toLowerCase();
-        if (zonaFiltrada.includes('capital') || zonaFiltrada.includes('caba')) {
-          return zona.includes('capital') || zona.includes('caba') || barrios.includes('capital') || barrios.includes('caba');
-        }
-        return zona.includes(zonaFiltrada) || barrios.includes(zonaFiltrada);
-      });
-      destacados.forEach(pro => {
-        const waText = 'Hola, vi tu perfil destacado en OficiosAR y me interesa contratar tus servicios.';
-        slots.push(`
-          <div class="w-[290px] sm:w-[340px] shrink-0 snap-start bg-amber-50 border border-amber-200/80 rounded-3xl p-6 flex flex-col items-center text-center hover:border-amber-400/60 transition shadow-lg group">
-            <div class="w-16 h-16 rounded-full bg-amber-500 flex items-center justify-center mx-auto mb-4 text-2xl">⭐</div>
-            <h3 class="font-display font-extrabold text-xl text-[#0A3459] mb-2">${escapeHtml(pro.name || 'Sin nombre')}</h3>
-            <p class="text-xs text-[#0A3459] mb-2 font-bold uppercase tracking-wide">${escapeHtml(pro.category || '')}</p>
-            <p class="text-sm text-[#0A3459] mb-4 leading-relaxed line-clamp-2">${escapeHtml(pro.descripcionServicios || '')}</p>
-            <p class="text-xs text-slate-600 mb-4">${escapeHtml(pro.address || '')} · ${escapeHtml(pro.zone || '')}</p>
-            <a href="https://wa.me/${pro.phone ? pro.phone.replace(/[^0-9+]/g, '') : ''}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener noreferrer" class="w-full bg-[#0D6B5F] hover:bg-[#0E7C68] text-white font-bold text-sm py-3 px-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2 inline-block whitespace-nowrap">
-              💬 Contactar por WhatsApp
-            </a>
-          </div>
-        `);
-      });
-
       carousel.innerHTML = slots.join('');
     }
 
