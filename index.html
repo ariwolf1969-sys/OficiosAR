@@ -628,9 +628,18 @@
       </button>
     </div>
 
-    <!-- GRILLA DE TARJETAS DE PROFESIONALES Y LOCALES -->
-    <div id="prosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+    <!-- CARRUSEL DE TARJETAS DE PROFESIONALES Y LOCALES -->
+    <div id="prosGrid" class="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-2">
       <!-- Renderizado dinámico por JS -->
+    </div>
+    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-800/50">
+      <button type="button" onclick="scrollProsGrid('left')" aria-label="Anterior profesional" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <span class="text-xs text-[#CBD5E1] font-medium">Deslizá para ver más profesionales y locales</span>
+      <button type="button" onclick="scrollProsGrid('right')" aria-label="Siguiente profesional" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-blue-300 flex items-center justify-center transition shadow-md">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
     </div>
 
     <!-- PAGINACIÓN -->
@@ -2547,6 +2556,17 @@
       }
     }
 
+    function scrollProsGrid(direction) {
+      const carousel = document.getElementById('prosGrid');
+      if (!carousel) return;
+      const scrollAmount = 350;
+      if (direction === 'left') {
+        carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      } else {
+        carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      }
+    }
+
     // Auto-scroll del carousel de patrocinadores (marquee automático)
     setInterval(() => {
       const carousel = document.getElementById('sponsorsCarousel');
@@ -2679,7 +2699,7 @@
       const contactUrl = buildWhatsAppUrl(pro);
 
       return `
-        <article class="rounded-3xl border p-6 flex flex-col justify-between group ${isFeatured ? 'card-destacado shadow-card' : 'bg-white border-slate-200/90 shadow-card hover:shadow-card-hover'}">
+        <article class="shrink-0 w-[340px] snap-start rounded-3xl border p-6 flex flex-col justify-between group ${isFeatured ? 'card-destacado shadow-card' : 'bg-white border-slate-200/90 shadow-card hover:shadow-card-hover'}">
           <div>
             <div class="flex items-start gap-4">
               <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-blue to-brand-blueDark text-white font-display font-extrabold text-xl flex items-center justify-center shrink-0">${escapeHtml(initials)}</div>
